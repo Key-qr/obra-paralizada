@@ -44,6 +44,19 @@ jobs:
             python -m pipeline.cli ingest
           fi
 
+      # Los Excel tal como vinieron de gob.pe quedan 30 días en el run, haya fallado o no:
+      # si un trimestre la Contraloría cambia algo, se bajan de aquí para revisarlo.
+      - name: Guardar los anexos descargados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: anexos-${{ github.run_id }}
+          path: |
+            data/raw/
+            data/staging/meta.json
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: ¿Hay un archivo nuevo?
         id: diff
         run: |
