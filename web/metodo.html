@@ -111,7 +111,7 @@ header nav.sub a{flex:0 0 auto}
     </a>
     <nav class="view-tabs" aria-label="Bases de datos">
       <a href="index.html">Obras paralizadas</a>
-      <a href="control.html">Servicios de control <b>4,386</b></a>
+      <a href="control.html">Servicios de control <b data-n="servicios">4,386</b></a>
     </nav>
     <nav class="sec-nav" aria-label="Páginas">
       <a href="simulador.html">Simulador</a>
@@ -190,7 +190,7 @@ header nav.sub a{flex:0 0 auto}
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">JSON estático y no una API</h3><p style="margin: 0; color: #c9d6e6">El dato cambia cada tres meses. Generar JSON en el pipeline y servirlo desde un CDN cuesta menos, es más rápido y no hay nada que mantener en producción.</p></div>
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Un parser que no asume columnas</h3><p style="margin: 0; color: #c9d6e6">El Excel cambia entre informes. Busca la fila de cabecera y reconoce cada columna por su nombre; si trae dos costos, toma el actualizado de Invierte.pe.</p></div>
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Tests antes de publicar</h3><p style="margin: 0; color: #c9d6e6">Avance entre 0 y 100, saldo menor que el costo, totales que cuadran y cada control ligado a una obra. Si algo falla, no se publica.</p></div>
-    <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Año de inicio, no fecha de paralización</h3><p style="margin: 0; color: #c9d6e6">La base de junio de 2026 no trae cuándo se paralizó cada obra. Se usa el año en que empezó y se dice así, en vez de inventar cuánto tiempo lleva paralizada.</p></div>
+    <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Año de inicio, no fecha de paralización</h3><p style="margin: 0; color: #c9d6e6">La base de <span data-n="corte_base">junio de 2026</span> no trae cuándo se paralizó cada obra. Se usa el año en que empezó y se dice así, en vez de inventar cuánto tiempo lleva paralizada.</p></div>
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Cada lunes, solo</h3><p style="margin: 0; color: #c9d6e6">GitHub Actions revisa gob.pe. Si el archivo cambió (otro SHA-256), corre todo el pipeline, commitea los JSON y GitHub Pages publica.</p></div>
   </div>
   <p class="rv" style="margin: 48px 0 0; color: #9fb5cc">Código en <a href="https://github.com/Key-qr/obra-paralizada">github.com/Key-qr/obra-paralizada</a> · Licencia MIT</p>
@@ -198,6 +198,8 @@ header nav.sub a{flex:0 0 auto}
 </div>
 </template>
 <script type="text/x-dc" id="logica">
+// Datos generados por scripts/paginas (make export): no editar a mano.
+const D = /*datos*/{"corte":"2026-06","fecha":"2026-06-30","a1":"anexo01_2026-06.xlsx","a2":"anexo02_2026-06.xlsx","sha":"aee166f5f8647222","hoja":"Data","fila":1,"pim":"PIM 2026","obras":"2,262","servicios":"4,386","geo":"2,192","kbObras":"1,310","kbControl":"1,773","seg":["0.27","0.31","0.05","0.18","0.14","0.04"],"tests":"PASS=22 WARN=0 ERROR=0","txt":{"corte_base":"junio de 2026"}}/*fin*/;
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -225,46 +227,46 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('scroll', this.onScroll); (this.pt || []).forEach(clearTimeout); }
   script() {
-    const C = '#ffffff', D = '#7f9ab5', O = '#9ee0b0', Y = '#f5d38a', L = '#d5e0ea';
+    const C = '#ffffff', G = '#7f9ab5', O = '#9ee0b0', Y = '#f5d38a', L = '#d5e0ea';
     return [
       [
         { t: '$ python -m pipeline.cli ingest', c: C },
-        { t: 'buscando "obras paralizadas en el territorio nacional" en gob.pe', c: D },
-        { t: 'corte del informe: 2026-06', c: L },
-        { t: 'descargado anexo01_2026-06.xlsx  (lista de obras)', c: O },
-        { t: 'descargado anexo02_2026-06.xlsx  (servicios de control)', c: O },
-        { t: 'sha256 aee166f5f8647222…  archivo nuevo', c: D },
+        { t: 'buscando "obras paralizadas en el territorio nacional" en gob.pe', c: G },
+        { t: `corte del informe: ${D.corte}`, c: L },
+        { t: `descargado ${D.a1}  (lista de obras)`, c: O },
+        { t: `descargado ${D.a2}  (servicios de control)`, c: O },
+        { t: `sha256 ${D.sha}…  archivo nuevo`, c: G },
       ],
       [
-        { t: '$ parse_excel("anexo01_2026-06.xlsx")', c: C },
-        { t: 'hoja "Data", cabecera en la fila 1', c: L },
+        { t: `$ parse_excel("${D.a1}")`, c: C },
+        { t: `hoja "${D.hoja}", cabecera en la fila ${D.fila}`, c: L },
         { t: '  "DESCRIPCION OBRA"         -> nombre_obra', c: Y },
         { t: '  "COSTO ACTUALIZADO"        -> costo_actualizado', c: Y },
         { t: '  "SALDO DE LA INVERSIÓN"    -> saldo_por_ejecutar', c: Y },
         { t: '  "AÑO INICIO OBRA"          -> anio_inicio', c: Y },
-        { t: '  "PIM 2026"                 -> pim_anual', c: Y },
-        { t: '2,262 obras -> data/staging/obras.parquet', c: O },
-        { t: '$ parse_control("anexo02_2026-06.xlsx")', c: C },
-        { t: '4,386 servicios -> data/staging/control.parquet', c: O },
+        { t: `  ${`"${D.pim}"`.padEnd(27)}-> pim_anual`, c: Y },
+        { t: `${D.obras} obras -> data/staging/obras.parquet`, c: O },
+        { t: `$ parse_control("${D.a2}")`, c: C },
+        { t: `${D.servicios} servicios -> data/staging/control.parquet`, c: O },
       ],
       [
-        { t: '$ dbt build --vars \'{fecha_corte: "2026-06-30"}\'', c: C },
-        { t: 'seeds: 2 (ubigeo INEI, departamentos)', c: D },
-        { t: '  OK  stg_obras        0.32s', c: O },
-        { t: '  OK  stg_control      0.27s', c: O },
-        { t: '  OK  int_obras_geo    0.04s', c: O },
-        { t: '  OK  fct_obras        0.16s', c: O },
-        { t: '  OK  fct_control      0.18s', c: O },
-        { t: '  OK  agg_resumen      0.04s', c: O },
-        { t: 'Done. PASS=33 WARN=0 ERROR=0', c: O },
-        { t: 'ubicadas en su distrito: 2,192 de 2,262', c: L },
+        { t: `$ dbt build --vars '{fecha_corte: "${D.fecha}"}'`, c: C },
+        { t: 'seeds: 2 (ubigeo INEI, departamentos)', c: G },
+        { t: `  OK  stg_obras        ${D.seg[0]}s`, c: O },
+        { t: `  OK  stg_control      ${D.seg[1]}s`, c: O },
+        { t: `  OK  int_obras_geo    ${D.seg[2]}s`, c: O },
+        { t: `  OK  fct_obras        ${D.seg[3]}s`, c: O },
+        { t: `  OK  fct_control      ${D.seg[4]}s`, c: O },
+        { t: `  OK  agg_resumen      ${D.seg[5]}s`, c: O },
+        { t: `Done. ${D.tests}`, c: O },
+        { t: `ubicadas en su distrito: ${D.geo} de ${D.obras}`, c: L },
       ],
       [
         { t: '$ python -m pipeline.cli export', c: C },
-        { t: 'web/data/obras.json    2,262 filas   1,310 KB', c: O },
-        { t: 'web/data/control.json  4,386 filas   1,773 KB', c: O },
+        { t: `web/data/obras.json    ${D.obras} filas   ${D.kbObras} KB`, c: O },
+        { t: `web/data/control.json  ${D.servicios} filas   ${D.kbControl} KB`, c: O },
         { t: 'web/data/meta.json     procedencia y hash', c: O },
-        { t: '$ git commit -m "datos: corte 2026-06" && git push', c: C },
+        { t: `$ git commit -m "datos: corte ${D.corte}" && git push`, c: C },
         { t: 'pages: deploy publicado', c: O },
       ],
     ];

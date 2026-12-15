@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Obra Paralizada · Simulador</title>
-<meta name="description" content="Las 2,262 obras públicas paralizadas en el Perú según la Contraloría: simulador de presupuesto, la ciudad de las obras y el país hecho de puntos.">
+<meta name="description" data-n-content="Las {obras} obras públicas paralizadas en el Perú según la Contraloría: simulador de presupuesto, la ciudad de las obras y el país hecho de puntos." content="Las 2,262 obras públicas paralizadas en el Perú según la Contraloría: simulador de presupuesto, la ciudad de las obras y el país hecho de puntos.">
 <meta property="og:title" content="Obra Paralizada · Simulador">
-<meta property="og:description" content="Las 2,262 obras públicas paralizadas en el Perú según la Contraloría: simulador de presupuesto, la ciudad de las obras y el país hecho de puntos.">
+<meta property="og:description" data-n-content="Las {obras} obras públicas paralizadas en el Perú según la Contraloría: simulador de presupuesto, la ciudad de las obras y el país hecho de puntos." content="Las 2,262 obras públicas paralizadas en el Perú según la Contraloría: simulador de presupuesto, la ciudad de las obras y el país hecho de puntos.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="vendor/fonts.css" rel="stylesheet">
 <style>
@@ -168,7 +168,7 @@ header nav.sub a{flex:0 0 auto}
     </a>
     <nav class="view-tabs" aria-label="Bases de datos">
       <a href="index.html">Obras paralizadas</a>
-      <a href="control.html">Servicios de control <b>4,386</b></a>
+      <a href="control.html">Servicios de control <b data-n="servicios">4,386</b></a>
     </nav>
     <nav class="sec-nav" aria-label="Páginas">
       <a href="simulador.html" class="on" aria-current="page">Simulador</a>
@@ -181,7 +181,7 @@ header nav.sub a{flex:0 0 auto}
 </header>
 
 <section style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 56px; overflow-x: clip">
-  <p style="margin: 0 0 16px; font: 600 18px 'Barlow Condensed', sans-serif; color: #8a5a00; letter-spacing: 0.04em">CONTRALORÍA GENERAL · INFORME A JUNIO DE 2026</p>
+  <p style="margin: 0 0 16px; font: 600 18px 'Barlow Condensed', sans-serif; color: #8a5a00; letter-spacing: 0.04em">CONTRALORÍA GENERAL · <span data-n="corte_mayus">INFORME A JUNIO DE 2026</span></p>
   <h1 style="margin: 0 0 18px; font: 800 clamp(48px, 6.4vw, 92px)/0.92 'Barlow Condensed', sans-serif; letter-spacing: -0.01em; max-width: 15ch">
     <span class="word" style="animation-delay: 0ms; font-variant-numeric: tabular-nums">{{h1n}}</span> <span class="word" style="animation-delay: 80ms">obras</span> <span class="word" style="animation-delay: 160ms">públicas</span> <span class="word" style="animation-delay: 240ms; color: #17457a">paralizadas</span> <span class="word" style="animation-delay: 320ms">en</span> <span class="word" style="animation-delay: 400ms">el</span> <span class="word" style="animation-delay: 480ms">Perú.</span>
   </h1>
@@ -217,7 +217,7 @@ header nav.sub a{flex:0 0 auto}
       <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px">
         <div>
           <p style="margin: 0; font: 600 16px 'Barlow Condensed', sans-serif; color: #8a5a00; letter-spacing: 0.06em">LA CIUDAD DE LAS OBRAS PARALIZADAS</p>
-          <p style="margin: 2px 0 0; font: 800 26px/1 'Barlow Condensed', sans-serif"><span style="color: #8a5a00; font-variant-numeric: tabular-nums">{{skLitTxt}}</span> obras encendidas de 2,262</p>
+          <p style="margin: 2px 0 0; font: 800 26px/1 'Barlow Condensed', sans-serif"><span style="color: #8a5a00; font-variant-numeric: tabular-nums">{{skLitTxt}}</span> obras encendidas de <span data-n="obras">2,262</span></p>
         </div>
         <div style="display: flex" role="group" aria-label="Altura de los edificios">
           <template sc-for list="{{skModes}}" as="m" hint-placeholder-count="2"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}" aria-pressed="{{m.on}}">{{m.l}}</button></template>
@@ -313,15 +313,15 @@ header nav.sub a{flex:0 0 auto}
 
 <section style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 48px; overflow: hidden">
   <div class="rvl" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 28px 0; border-bottom: 1.5px solid #b9bdbb">
-    <span style="font: 800 clamp(72px, 10vw, 150px)/0.9 'Barlow Condensed', sans-serif; color: #17457a">1,271</span>
+    <span style="font: 800 clamp(72px, 10vw, 150px)/0.9 'Barlow Condensed', sans-serif; color: #17457a" data-n="mitad">1,271</span>
     <span style="flex: 1 1 320px; font: 600 clamp(24px, 2.6vw, 34px)/1.15 'Barlow Condensed', sans-serif">obras se quedaron con más de la mitad construida. Ya se ejecutó la mayor parte.</span>
   </div>
   <div class="rvr" style="display: flex; flex-wrap: wrap-reverse; align-items: baseline; justify-content: flex-end; gap: 8px 32px; padding: 28px 0; border-bottom: 1.5px solid #b9bdbb; text-align: right">
-    <span style="flex: 1 1 320px; font: 600 clamp(24px, 2.6vw, 34px)/1.15 'Barlow Condensed', sans-serif">están construidas al 90% o más. Terminarlas costaría S/ 2,605 millones.</span>
-    <span style="font: 800 clamp(72px, 10vw, 150px)/0.9 'Barlow Condensed', sans-serif; color: #e9a21a">286</span>
+    <span style="flex: 1 1 320px; font: 600 clamp(24px, 2.6vw, 34px)/1.15 'Barlow Condensed', sans-serif">están construidas al 90% o más. Terminarlas costaría S/ <span data-n="casi_saldo">2,605</span> millones.</span>
+    <span style="font: 800 clamp(72px, 10vw, 150px)/0.9 'Barlow Condensed', sans-serif; color: #e9a21a" data-n="casi">286</span>
   </div>
   <div class="rvl" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding: 28px 0">
-    <span style="font: 800 clamp(72px, 10vw, 150px)/0.9 'Barlow Condensed', sans-serif; color: #1f2326">1,513</span>
+    <span style="font: 800 clamp(72px, 10vw, 150px)/0.9 'Barlow Condensed', sans-serif; color: #1f2326" data-n="sin_pim">1,513</span>
     <span style="flex: 1 1 320px; font: 600 clamp(24px, 2.6vw, 34px)/1.15 'Barlow Condensed', sans-serif">no tienen presupuesto asignado este año.</span>
   </div>
 </section>
@@ -334,7 +334,7 @@ header nav.sub a{flex:0 0 auto}
   <a href="mapa.html" class="chap rv">
     <span class="num">01</span>
     <span><span style="display: block; font: 700 clamp(28px, 3vw, 40px)/1 'Barlow Condensed', sans-serif; margin-bottom: 6px">El mapa</span><span style="color: #5d6468">En 2D o en 3D: departamentos, obras como puntos, filtros por nivel de gobierno y un recorrido automático.</span></span>
-    <span class="mini" aria-hidden="true" style="font: 700 34px 'Barlow Condensed', sans-serif; color: #17457a">S/ 7,752 M en Lima</span>
+    <span class="mini" aria-hidden="true" style="font: 700 34px 'Barlow Condensed', sans-serif; color: #17457a" data-n="dep_top">S/ 7,752 M en Lima</span>
     <span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
   </a>
   <a href="analisis.html" class="chap rv">
@@ -351,14 +351,14 @@ header nav.sub a{flex:0 0 auto}
   </a>
   <a href="control.html" class="chap rv">
     <span class="num">04</span>
-    <span><span style="display: block; font: 700 clamp(28px, 3vw, 40px)/1 'Barlow Condensed', sans-serif; margin-bottom: 6px">Servicios de control</span><span style="color: #5d6468">Los 4,386 controles de la Contraloría, año por año, con informes reales para abrir.</span></span>
-    <span class="mini" aria-hidden="true" style="font: 700 34px 'Barlow Condensed', sans-serif; color: #17457a">4,386 informes</span>
+    <span><span style="display: block; font: 700 clamp(28px, 3vw, 40px)/1 'Barlow Condensed', sans-serif; margin-bottom: 6px">Servicios de control</span><span style="color: #5d6468">Los <span data-n="servicios">4,386</span> controles de la Contraloría, año por año, con informes reales para abrir.</span></span>
+    <span class="mini" aria-hidden="true" style="font: 700 34px 'Barlow Condensed', sans-serif; color: #17457a"><span data-n="servicios">4,386</span> informes</span>
     <span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
   </a>
   <a href="metodo.html" class="chap rv" style="border-bottom: 2px solid #1f2326">
     <span class="num">05</span>
     <span><span style="display: block; font: 700 clamp(28px, 3vw, 40px)/1 'Barlow Condensed', sans-serif; margin-bottom: 6px">Cómo se hizo</span><span style="color: #5d6468">Prueba el parser con tus propias cabeceras de Excel y mira la terminal del pipeline.</span></span>
-    <span class="mini" aria-hidden="true" style="font: 500 20px 'Barlow Condensed', sans-serif; color: #5d6468">PASS=33 · 0 errores</span>
+    <span class="mini" aria-hidden="true" style="font: 500 20px 'Barlow Condensed', sans-serif; color: #5d6468" data-n="tests">PASS=22 · 0 errores</span>
     <span class="arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
   </a>
 </section>
@@ -407,7 +407,7 @@ header nav.sub a{flex:0 0 auto}
           <template sc-for list="{{ramp}}" as="c" hint-placeholder-count="5"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{c.c}}"></span></template>
           <span>Más {{rampLbl}}</span>
         </div>
-        <p style="margin: 12px 0 0; font-size: 13.5px; color: #5d6468">Cada puntito gris-azul es un pedazo del país; los grandes y oscuros son las 60 obras con más dinero pendiente. Los ámbar ya están al 90% o más.</p>
+        <p style="margin: 12px 0 0; font-size: 13.5px; color: #5d6468">Cada puntito gris-azul es un pedazo del país; los grandes y oscuros son las <span data-n="n_obr">60</span> obras con más dinero pendiente. Los ámbar ya están al 90% o más.</p>
         <a href="mapa.html" class="btn solid" style="margin-top: 20px">Abrir el mapa completo <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </div>
     </div>
@@ -423,12 +423,14 @@ header nav.sub a{flex:0 0 auto}
 </div>
 </template>
 <script type="text/x-dc" id="logica">
+// Datos generados por scripts/paginas (make export): no editar a mano.
+const D = /*datos*/{"STEPS":[[0,0,0,[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[10,263,9.9,[0,5,21,1,3,7,2,1,4,15,9,4,0,12,11,43,4,0,20,7,46,27,8,9,4]],[25,399,24.9,[1,12,26,3,4,10,3,1,5,27,16,4,1,25,12,67,6,0,26,15,69,37,12,12,5]],[50,537,49.8,[1,20,34,4,4,12,5,2,7,35,20,5,1,35,18,87,10,1,33,22,87,51,18,14,11]],[100,707,99.7,[1,29,47,5,7,18,9,4,7,41,26,9,1,58,20,111,11,2,41,30,110,66,24,16,14]],[200,914,199.5,[1,39,59,9,8,30,20,5,7,61,32,12,1,69,27,149,13,4,45,38,131,83,31,20,20]],[300,1046,299.6,[1,42,65,12,10,36,25,7,9,73,33,15,1,81,33,167,15,6,50,40,150,95,38,22,20]],[500,1219,499.5,[3,52,75,17,14,45,32,8,12,89,37,16,1,91,39,199,19,12,58,44,164,106,42,24,20]],[750,1360,748.6,[3,61,83,19,16,52,35,8,16,101,43,17,2,98,44,221,22,14,63,51,177,118,47,27,22]],[1000,1460,999.6,[3,65,87,23,21,53,41,8,17,114,46,21,2,103,46,237,24,14,65,57,185,127,50,28,23]],[1500,1599,1497.5,[4,74,93,28,23,57,53,11,18,130,50,25,2,112,53,257,25,15,67,64,191,133,55,30,29]],[2000,1693,1999.1,[6,83,99,32,25,59,59,12,19,141,53,25,2,118,57,264,27,16,70,70,194,136,61,33,32]],[2605,1776,2597,[6,89,102,35,27,61,67,16,19,151,58,28,2,122,63,268,28,17,72,72,197,139,70,33,34]],[3373,1847,3362.4,[6,92,111,36,28,63,73,17,22,156,61,30,2,134,67,272,29,19,73,75,199,141,73,33,35]],[4000,1886,3992.6,[6,93,118,36,28,63,77,17,22,158,64,31,2,135,69,274,30,21,74,77,199,144,76,35,37]],[5000,1927,4979.7,[7,98,119,39,28,65,78,18,22,162,67,33,2,139,72,278,30,22,75,80,199,145,77,35,37]],[7500,1983,7461.4,[8,101,124,40,29,66,82,19,24,166,68,34,5,143,74,281,30,24,76,84,203,146,83,35,38]],[10000,2011,9958.4,[8,104,124,44,31,67,83,19,24,168,68,35,5,148,75,283,31,24,77,84,204,146,86,35,38]],[15000,2033,14911,[8,109,127,44,32,67,84,19,25,169,69,35,5,151,76,283,31,24,77,84,206,146,87,36,39]],[20000,2043,19751.8,[8,109,127,44,32,67,86,20,25,169,70,35,5,153,76,283,31,25,77,85,207,146,87,36,40]],[27548,2047,27548,[8,109,128,44,32,67,86,20,25,169,71,35,5,154,76,283,31,25,77,85,208,146,87,36,40]]],"PRE":[[12,"Lo que falta a las casi terminadas"],[13,"El PIM de todas este año"],[9,"S/ 1,000 millones"],[20,"Todo"]],"inicio":12,"DEPS":[["24","Tumbes","TUM",0,0,8],["20","Piura","PIU",0,1,109],["06","Cajamarca","CAJ",1,1,128],["01","Amazonas","AMA",2,1,44],["16","Loreto","LOR",3,1,32],["14","Lambayeque","LAM",0,2,67],["13","La Libertad","LIB",1,2,86],["22","San Martín","SMA",2,2,20],["25","Ucayali","UCA",3,2,25],["02","Áncash","ANC",1,3,169],["10","Huánuco","HUC",2,3,71],["19","Pasco","PAS",3,3,35],["07","Callao","CAL",0,4,5],["15","Lima","LIM",1,4,154],["12","Junín","JUN",2,4,76],["08","Cusco","CUS",3,4,283],["17","Madre de Dios","MDD",4,4,31],["11","Ica","ICA",1,5,25],["09","Huancavelica","HVC",2,5,77],["03","Apurímac","APU",3,5,85],["21","Puno","PUN",4,5,208],["05","Ayacucho","AYA",2,6,146],["04","Arequipa","ARE",3,6,87],["18","Moquegua","MOQ",4,6,36],["23","Tacna","TAC",4,7,40]],"DEPD":{"10":["Huánuco",75,2173.8,146],"11":["Ica",28,828.9,72],"12":["Junín",88,659.1,125],"13":["La Libertad",92,1706.1,400],"14":["Lambayeque",71,271.9,181],"15":["Lima",171,7751.9,312],"16":["Loreto",35,665.6,25],"17":["Madre de Dios",33,176.3,51],"18":["Moquegua",38,349,90],"19":["Pasco",35,275.8,52],"20":["Piura",117,1722.6,353],"21":["Puno",213,2260.5,181],"22":["San Martín",21,492.2,73],"23":["Tacna",40,693.2,303],"24":["Tumbes",10,93.5,31],"25":["Ucayali",27,324.6,130],"06":["Cajamarca",137,2219.4,182],"04":["Arequipa",101,1116.2,245],"02":["Áncash",181,1038.6,432],"08":["Cusco",370,792.3,371],"03":["Apurímac",89,776.7,150],"01":["Amazonas",47,511.8,171],"05":["Ayacucho",150,277.5,154],"09":["Huancavelica",87,260,130],"07":["Callao",6,110.2,26]},"OBR":[[138,395,"15","Reubicación de instalaciones del complejo canino de la DIRANDRO",4780.9,40.7,"Santa Rosa"],[152,341,"10","Terminal terrestre municipal de Jesús",1345.4,94,"Jesús"],[96,237,"06","Banda ancha para la conectividad integral de Cajamarca",836.2,0,"Los Baños del Inca"],[400,560,"21","Educación primaria de la I.E. N.° 70710",833.7,18.6,"Kelluyo"],[151,357,"15","Carretera Oyón - Ambo, tramo I",787.2,47.9,"Oyón"],[193,486,"11","Nuevo establecimiento penitenciario",633.6,25.8,"Santiago"],[370,517,"21","Drenaje pluvial de la ciudad de Juliaca",628.8,12,"Juliaca"],[77,260,"13","Protección contra inundaciones del río Chicama",499.5,73,"Chicama"],[142,402,"15","Módulos caniles y centro veterinario",493.6,18.3,"Rímac"],[158,276,"22","Agua y alcantarillado de la ciudad de Tocache",368.1,16.5,"Tocache"],[174,307,"10","Agua potable y alcantarillado de Rupa-Rupa",365.2,27.6,"Rupa-Rupa"],[112,272,"13","Carretera Pallasca - Mollepata - Mollebamba",358.9,30.6,"Mollepata"],[264,461,"03","Hospital de Andahuaylas, segundo nivel de atención",358.3,53.1,"Andahuaylas"],[368,608,"23","Hospital Hipólito Unanue de Tacna",347.6,39.8,"Tacna"],[286,516,"04","Ampliación de la frontera agrícola",341.6,79.5,"Salamanca"],[306,81,"16","Puestos de comando de los batallones de selva",336.8,0.9,"Putumayo"],[22,169,"20","Banda ancha para la conectividad integral de Piura",289.8,0,"Piura"],[61,244,"13","Obra principal del proyecto de servicios de salud",283.9,0.7,"Guadalupe"],[92,236,"06","Establecimiento de salud Simón Bolívar",282.4,0.3,"Cajamarca"],[343,558,"18","Red departamental Moquegua - Arequipa, tramo MO-108",281.6,51.3,"Omate"],[79,221,"06","Carretera CA-103 Santa Cruz de Succhubamba",274.2,5.1,"Santa Cruz"],[61,173,"20","Carretera Dv. Huancabamba - Buenos Aires",252.5,32.4,"Huancabamba"],[127,377,"15","Servicios de control gubernamental",236.8,5.3,"Huacho"],[387,543,"21","Carretera (PU-135) Checca - Mazocruz",208.8,46,"Ilave"],[113,276,"02","Infraestructura vial paquete 5R Áncash",208.4,32.9,"Lacabamba"],[220,370,"12","Hospital de apoyo Manuel Higa Arakaki",207.7,18.6,"Río Negro"],[106,226,"06","Obra principal de servicios de salud de Celendín",207.7,0,"Celendín"],[383,582,"23","Canal Vilachaullani - Calachaca - Chuapalca",202.5,4.9,"Tarata"],[128,368,"15","Protección de las riberas del río Huaura",198.8,100,"Huaura"],[237,266,"25","Hospital Regional de Pucallpa",190.9,79.8,"Callería"],[150,404,"15","Agua potable y alcantarillado de Cieneguilla",173.2,58.4,"Cieneguilla"],[59,190,"20","Unidades productivas Chirimoyal y Huascarán",165.1,68.1,"Huarmaca"],[164,312,"10","Canal de riego Las Mercedes - La Victoria",160.3,10,"Monzón"],[387,543,"21","Hospital de apoyo de Ilave",152.5,8.8,"Ilave"],[18,152,"20","Agua potable en Marcavelica",150,19.3,"Marcavelica"],[26,160,"20","Aguas servidas de la ciudad de Sullana",147.1,69.8,"Sullana"],[269,127,"16","Gran Mercado de Belén",138.7,55.5,"Belén"],[131,348,"02","Infraestructura vial paquete 3R Áncash",123.1,0.2,"Ocros"],[144,408,"15","Sectorización de agua y alcantarillado de Chorrillos",120.5,85.5,"Chorrillos"],[207,402,"12","Carretera JU-108 Palián - Vilcacoto",116.7,36.1,"Huancayo"],[366,403,"17","Casco urbano de Puerto Maldonado",111,14.2,"Tambopata"],[331,500,"08","Carretera Patahuasi - Yauri - Sicuani",100.1,90.6,"Espinar"],[145,409,"15","Agua y alcantarillado de Villa El Salvador",99.9,87.6,"Villa El Salvador"],[106,293,"02","Protección en riberas del río Lacramarca",97.4,100,"Macate"],[140,397,"15","Agua y alcantarillado del esquema Cerro Las Vírgenes",93.1,8.7,"Puente Piedra"],[168,441,"15","Protección contra inundaciones del río Cañete",93,93.2,"San Vicente de Cañete"],[170,356,"19","Carretera Cerro de Pasco - La Quinua",90.7,44.1,"Yanacancha"],[200,441,"09","Establecimiento de salud de Castrovirreyna",90,4.6,"Castrovirreyna"],[138,381,"15","Planta de tratamiento de aguas residuales de Huaral",87.9,17.7,"Huaral"],[293,523,"04","Infraestructura vial paquete 7R Arequipa",86.8,34.7,"Machaguay"],[59,190,"20","Establecimiento de salud de Huarmaca",85.8,43.7,"Huarmaca"],[334,519,"04","Carretera Viscachani - Callalli - Sibayo",85,8.2,"Callalli"],[93,186,"01","Irrigación Amojao",84.5,88.6,"Bagua"],[254,138,"16","Escuela técnico superior de la Policía en Iquitos",80.4,61,"San Juan Bautista"],[374,532,"21","Complejo deportivo y cultural de Puno",77.5,76,"Puno"],[116,199,"01","Vía departamental AM-106 Balzapata - Jumbilla",76,42.5,"Jumbilla"],[57,155,"20","Establecimiento de salud de Ayabaca",75.1,36.7,"Ayabaca"],[109,261,"13","Agua y alcantarillado de Huamachuco",73.3,15.6,"Huamachuco"],[311,444,"08","Centro asistencial de Calca",73.3,22.6,"Calca"],[323,550,"04","Carretera variante de Uchumayo",73,91.4,"Sachaca"]],"TICK":[["Reubicación de instalaciones del complejo canino de la DIRANDRO",4780.9,"Lima"],["Terminal terrestre municipal de Jesús",1345.4,"Huánuco"],["Banda ancha para la conectividad integral de Cajamarca",836.2,"Cajamarca"],["Educación primaria de la I.E. N.° 70710",833.7,"Puno"],["Carretera Oyón - Ambo, tramo I",787.2,"Lima"],["Nuevo establecimiento penitenciario",633.6,"Ica"],["Drenaje pluvial de la ciudad de Juliaca",628.8,"Puno"],["Protección contra inundaciones del río Chicama",499.5,"La Libertad"],["Módulos caniles y centro veterinario",493.6,"Lima"],["Agua y alcantarillado de la ciudad de Tocache",368.1,"San Martín"],["Agua potable y alcantarillado de Rupa-Rupa",365.2,"Huánuco"],["Carretera Pallasca - Mollepata - Mollebamba",358.9,"La Libertad"]],"total":{"obras":2262,"saldo":27548,"conSaldo":2047,"sinSaldo":215,"ctrlObra":1.9},"txt":{"n_obr":"60","corte_mayus":"INFORME A JUNIO DE 2026","mitad":"1,271","sin_pim":"1,513","dep_top":"S/ 7,752 M en Lima","tests":"PASS=22 · 0 errores"}}/*fin*/;
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { t: 0, step: 12, shown: 0, playing: false, sel: '15', pm: 'saldo', hov: null, ob: true, flipI: false, obr: null, skm: 'obras', hb: null, flipR: false, wq: '' };
+    this.state = { t: 0, step: D.inicio, shown: 0, playing: false, sel: '15', pm: 'saldo', hov: null, ob: true, flipI: false, obr: null, skm: 'obras', hb: null, flipR: false, wq: '' };
   }
-  // Las 2,262 obras del Anexo 01 en el mismo orden que usa el simulador (de menor a mayor monto pendiente).
+  // Todas las obras del Anexo 01 en el mismo orden que usa el simulador (de menor a mayor monto pendiente).
   // Fila del archivo: [x, y, avance (-1 sin dato), causa 0-5, inicio - 2000, falta ejecutar (M), nombre, distrito, nivel]
   WALL(obr) {
     if (this._w && this._w.src === obr) return this._w;
@@ -469,7 +471,7 @@ class Component extends DCLogic {
     const items = DEPS.map((d, k) => {
       const dd = DEPD[d[0]];
       const sp = spent[d[0]] || 0;
-      return { d, k, dd, done: cur[3][k], sp, val: money ? dd[2] : dd[1], frac: money ? (W ? Math.min(1, sp / dd[2]) : 0) : cur[3][k] / dd[1] };
+      return { d, k, dd, done: cur[3][k], sp, val: money ? dd[2] : dd[1], frac: money ? (W ? Math.min(1, sp / dd[2]) : 0) : dd[1] ? cur[3][k] / dd[1] : 0 };
     });
     const order = items.slice().sort((a, b) => b.val - a.val);
     const slot = {};
@@ -524,7 +526,7 @@ class Component extends DCLogic {
       };
     };
     let skList = [], skListT = '', skEmptyT = '';
-    if (!W) { skEmptyT = obr ? 'No se pudo cargar la lista de obras.' : 'Cargando las 2,262 obras…'; }
+    if (!W) { skEmptyT = obr ? 'No se pudo cargar la lista de obras.' : `Cargando las ${nf.format(D.total.obras)} obras…`; }
     else if (qn) {
       skListT = found.length ? 'Lo que encontré' : '';
       skList = found.slice().sort((x, y) => W.all[y].o[5] - W.all[x].o[5]).slice(0, 6).map(row);
@@ -573,9 +575,9 @@ class Component extends DCLogic {
       for (let i = 0; i < n; i++) { cells.push([x + i, y, GORD[d]]); at[`${x + i},${y}`] = GORD[d]; }
     }
     // [nombre, obras, falta ejecutar (M), servicios de control]
-    const DEPD = {"15":["Lima",171,7751.9,312],"21":["Puno",213,2260.5,181],"06":["Cajamarca",137,2219.4,182],"10":["Huánuco",75,2173.8,146],"20":["Piura",117,1722.6,353],"13":["La Libertad",92,1706.1,400],"04":["Arequipa",101,1116.2,245],"02":["Áncash",181,1038.6,432],"11":["Ica",28,828.9,72],"08":["Cusco",370,792.3,371],"03":["Apurímac",89,776.7,150],"23":["Tacna",40,693.2,303],"16":["Loreto",35,665.6,25],"12":["Junín",88,659.1,125],"01":["Amazonas",47,511.8,171],"22":["San Martín",21,492.2,73],"18":["Moquegua",38,349.0,90],"25":["Ucayali",27,324.6,130],"05":["Ayacucho",150,277.5,154],"19":["Pasco",35,275.8,52],"14":["Lambayeque",71,271.9,181],"09":["Huancavelica",87,260.0,130],"17":["Madre de Dios",33,176.3,51],"07":["Callao",6,110.2,26],"24":["Tumbes",10,93.5,31]};
+    const DEPD = D.DEPD;
     // Las 60 obras con más dinero pendiente ubicadas en su distrito: [x, y, dep, nombre, falta (M), avance, distrito]
-    const OBR = [[140,395,"15","Reubicación de instalaciones del complejo canino de la DIRANDRO",4780.9,40.7,"Santa Rosa"],[151,339,"10","Terminal terrestre municipal de Jesús",1345.4,94,"Jesús"],[99,238,"06","Banda ancha para la conectividad integral de Cajamarca",836.2,0,"Los Baños del Inca"],[401,559,"21","Educación primaria de la I.E. N.° 70710",833.7,18.6,"Kelluyo"],[152,356,"15","Carretera Oyón - Ambo, tramo I",787.2,47.9,"Oyón"],[190,483,"11","Nuevo establecimiento penitenciario",633.6,25.8,"Santiago"],[369,516,"21","Drenaje pluvial de la ciudad de Juliaca",628.8,12,"Juliaca"],[78,261,"13","Protección contra inundaciones del río Chicama",499.5,73,"Chicama"],[142,401,"15","Módulos caniles y centro veterinario",493.6,18.3,"Rímac"],[157,277,"22","Agua y alcantarillado de la ciudad de Tocache",368.1,16.5,"Tocache"],[175,307,"10","Agua potable y alcantarillado de Rupa-Rupa",365.2,27.6,"Rupa-Rupa"],[112,271,"13","Carretera Pallasca - Mollepata - Mollebamba",358.9,30.6,"Mollepata"],[263,462,"03","Hospital de Andahuaylas, segundo nivel de atención",358.3,53.1,"Andahuaylas"],[367,605,"23","Hospital Hipólito Unanue de Tacna",347.6,39.8,"Tacna"],[287,518,"04","Ampliación de la frontera agrícola",341.6,79.5,"Salamanca"],[289,79,"16","Puestos de comando de los batallones de selva",336.8,0.9,"Putumayo"],[24,168,"20","Banda ancha para la conectividad integral de Piura",289.8,0,"Piura"],[59,244,"13","Obra principal del proyecto de servicios de salud",283.9,0.7,"Guadalupe"],[94,236,"06","Establecimiento de salud Simón Bolívar",282.4,0.3,"Cajamarca"],[345,556,"18","Red departamental Moquegua - Arequipa, tramo MO-108",281.6,51.3,"Omate"],[80,222,"06","Carretera CA-103 Santa Cruz de Succhubamba",274.2,5.1,"Santa Cruz"],[63,172,"20","Carretera Dv. Huancabamba - Buenos Aires",252.5,32.4,"Huancabamba"],[127,377,"15","Servicios de control gubernamental",236.8,5.3,"Huacho"],[388,545,"21","Carretera (PU-135) Checca - Mazocruz",208.8,46,"Ilave"],[116,277,"02","Infraestructura vial paquete 5R Áncash",208.4,32.9,"Lacabamba"],[221,369,"12","Hospital de apoyo Manuel Higa Arakaki",207.7,18.6,"Río Negro"],[107,224,"06","Obra principal de servicios de salud de Celendín",207.7,0,"Celendín"],[385,584,"23","Canal Vilachaullani - Calachaca - Chuapalca",202.5,4.9,"Tarata"],[126,370,"15","Protección de las riberas del río Huaura",198.8,100,"Huaura"],[233,268,"25","Hospital Regional de Pucallpa",190.9,79.8,"Callería"],[153,404,"15","Agua potable y alcantarillado de Cieneguilla",173.2,58.4,"Cieneguilla"],[61,189,"20","Unidades productivas Chirimoyal y Huascarán",165.1,68.1,"Huarmaca"],[165,311,"10","Canal de riego Las Mercedes - La Victoria",160.3,10,"Monzón"],[388,546,"21","Hospital de apoyo de Ilave",152.5,8.8,"Ilave"],[17,152,"20","Agua potable en Marcavelica",150,19.3,"Marcavelica"],[26,160,"20","Aguas servidas de la ciudad de Sullana",147.1,69.8,"Sullana"],[268,125,"16","Gran Mercado de Belén",138.7,55.5,"Belén"],[133,345,"02","Infraestructura vial paquete 3R Áncash",123.1,0.2,"Ocros"],[143,408,"15","Sectorización de agua y alcantarillado de Chorrillos",120.5,85.5,"Chorrillos"],[206,402,"12","Carretera JU-108 Palián - Vilcacoto",116.7,36.1,"Huancayo"],[363,403,"17","Casco urbano de Puerto Maldonado",111,14.2,"Tambopata"],[330,499,"08","Carretera Patahuasi - Yauri - Sicuani",100.1,90.6,"Espinar"],[147,410,"15","Agua y alcantarillado de Villa El Salvador",99.9,87.6,"Villa El Salvador"],[106,294,"02","Protección en riberas del río Lacramarca",97.4,100,"Macate"],[143,399,"15","Agua y alcantarillado del esquema Cerro Las Vírgenes",93.1,8.7,"Puente Piedra"],[168,439,"15","Protección contra inundaciones del río Cañete",93,93.2,"San Vicente de Cañete"],[171,357,"19","Carretera Cerro de Pasco - La Quinua",90.7,44.1,"Yanacancha"],[200,439,"09","Establecimiento de salud de Castrovirreyna",90,4.6,"Castrovirreyna"],[140,379,"15","Planta de tratamiento de aguas residuales de Huaral",87.9,17.7,"Huaral"],[296,523,"04","Infraestructura vial paquete 7R Arequipa",86.8,34.7,"Machaguay"],[62,188,"20","Establecimiento de salud de Huarmaca",85.8,43.7,"Huarmaca"],[333,521,"04","Carretera Viscachani - Callalli - Sibayo",85,8.2,"Callalli"],[94,185,"01","Irrigación Amojao",84.5,88.6,"Bagua"],[257,135,"16","Escuela técnico superior de la Policía en Iquitos",80.4,61,"San Juan Bautista"],[376,533,"21","Complejo deportivo y cultural de Puno",77.5,76,"Puno"],[116,197,"01","Vía departamental AM-106 Balzapata - Jumbilla",76,42.5,"Jumbilla"],[55,157,"20","Establecimiento de salud de Ayabaca",75.1,36.7,"Ayabaca"],[111,261,"13","Agua y alcantarillado de Huamachuco",73.3,15.6,"Huamachuco"],[312,444,"08","Centro asistencial de Calca",73.3,22.6,"Calca"],[325,550,"04","Carretera variante de Uchumayo",73,91.4,"Sachaca"]];
+    const OBR = D.OBR;
     this._pt = { cells, at, DEPD, OBR };
     return this._pt;
   }
@@ -599,7 +601,7 @@ class Component extends DCLogic {
   componentWillUnmount() { cancelAnimationFrame(this.raf); cancelAnimationFrame(this.tw); clearInterval(this.timer); }
   // [presupuesto (M), obras terminadas, gasto (M), terminadas por departamento en el orden de DEPS]
   STEPS() {
-    return [[0,2,0.0,[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]],[10,263,9.9,[0,5,21,1,3,7,2,1,4,15,9,4,0,12,11,43,4,0,20,7,46,27,8,9,4]],[25,399,24.9,[1,12,26,3,4,10,3,1,5,27,16,4,1,25,12,67,6,0,26,15,69,37,12,12,5]],[50,537,49.8,[1,20,34,4,4,12,5,2,7,35,20,5,1,35,18,87,10,1,33,22,87,51,18,14,11]],[100,707,99.7,[1,29,47,5,7,18,9,4,7,41,26,9,1,58,20,111,11,2,41,30,110,66,24,16,14]],[200,914,199.5,[1,39,59,9,8,30,20,5,7,61,32,12,1,69,27,149,13,4,45,38,131,83,31,20,20]],[300,1046,299.6,[1,42,65,12,10,36,25,7,9,73,33,15,1,81,33,167,15,6,50,40,150,95,38,22,20]],[500,1219,499.5,[3,52,75,17,14,45,32,8,12,89,37,16,1,91,39,199,19,12,58,44,164,106,42,24,20]],[750,1360,748.6,[3,61,83,19,16,52,35,8,16,101,43,17,2,98,44,221,22,14,63,51,177,118,47,27,22]],[1000,1460,999.6,[3,65,87,23,21,53,41,8,17,114,46,21,2,103,46,237,24,14,65,57,185,127,50,28,23]],[1500,1599,1497.5,[4,74,93,28,23,57,53,11,18,130,50,25,2,112,53,257,25,15,67,64,191,133,55,30,29]],[2000,1693,1999.1,[6,83,99,32,25,59,59,12,19,141,53,25,2,118,57,264,27,16,70,70,194,136,61,33,32]],[2605,1776,2597.0,[6,89,102,35,27,61,67,16,19,151,58,28,2,122,63,268,28,17,72,72,197,139,70,33,34]],[3373,1847,3362.4,[6,92,111,36,28,63,73,17,22,156,61,30,2,134,67,272,29,19,73,75,199,141,73,33,35]],[4000,1886,3992.6,[6,93,118,36,28,63,77,17,22,158,64,31,2,135,69,274,30,21,74,77,199,144,76,35,37]],[5000,1927,4979.7,[7,98,119,39,28,65,78,18,22,162,67,33,2,139,72,278,30,22,75,80,199,145,77,35,37]],[7500,1983,7461.4,[8,101,124,40,29,66,82,19,24,166,68,34,5,143,74,281,30,24,76,84,203,146,83,35,38]],[10000,2011,9958.4,[8,104,124,44,31,67,83,19,24,168,68,35,5,148,75,283,31,24,77,84,204,146,86,35,38]],[15000,2033,14911.0,[8,109,127,44,32,67,84,19,25,169,69,35,5,151,76,283,31,24,77,84,206,146,87,36,39]],[20000,2043,19751.8,[8,109,127,44,32,67,86,20,25,169,70,35,5,153,76,283,31,25,77,85,207,146,87,36,40]],[27548,2047,27548.0,[8,109,128,44,32,67,86,20,25,169,71,35,5,154,76,283,31,25,77,85,208,146,87,36,40]]];
+    return D.STEPS;
   }
   tweenTo(target) {
     cancelAnimationFrame(this.tw);
@@ -616,8 +618,8 @@ class Component extends DCLogic {
     this.tweenTo(this.STEPS()[i][1]);
   }
   renderVals() {
-    const DEPS = [["24","Tumbes","TUM",0,0,8],["20","Piura","PIU",0,1,109],["06","Cajamarca","CAJ",1,1,128],["01","Amazonas","AMA",2,1,44],["16","Loreto","LOR",3,1,32],["14","Lambayeque","LAM",0,2,67],["13","La Libertad","LIB",1,2,86],["22","San Martín","SMA",2,2,20],["25","Ucayali","UCA",3,2,25],["02","Áncash","ANC",1,3,169],["10","Huánuco","HUC",2,3,71],["19","Pasco","PAS",3,3,35],["07","Callao","CAL",0,4,5],["15","Lima","LIM",1,4,154],["12","Junín","JUN",2,4,76],["08","Cusco","CUS",3,4,283],["17","Madre de Dios","MDD",4,4,31],["11","Ica","ICA",1,5,25],["09","Huancavelica","HVC",2,5,77],["03","Apurímac","APU",3,5,85],["21","Puno","PUN",4,5,208],["05","Ayacucho","AYA",2,6,146],["04","Arequipa","ARE",3,6,87],["18","Moquegua","MOQ",4,6,36],["23","Tacna","TAC",4,7,40]];
-    const TICK = [["Reubicación de instalaciones del complejo canino de la DIRANDRO",4780.9,"Lima"],["Terminal terrestre municipal de Jesús",1345.4,"Huánuco"],["Banda ancha para la conectividad integral de la región",836.2,"Cajamarca"],["Educación primaria de la I.E. N.° 70710",833.7,"Puno"],["Carretera Oyón - Ambo, tramo I",787.2,"Lima"],["Nuevo establecimiento penitenciario",633.6,"Ica"],["Drenaje pluvial de la ciudad de Juliaca",628.8,"Puno"],["Protección contra inundaciones del río Chicama",499.5,"La Libertad"],["Módulos caniles y centro veterinario",493.6,"Lima"],["Agua y alcantarillado de la ciudad de Tocache",368.1,"San Martín"],["Agua potable y alcantarillado de Rupa-Rupa",365.2,"Huánuco"],["Carretera Pallasca - Mollepata - Mollebamba",358.9,"La Libertad"]];
+    const DEPS = D.DEPS;
+    const TICK = D.TICK;
     const S = this.STEPS();
     const nf = new Intl.NumberFormat('es-PE');
     const nf1 = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 1 });
@@ -625,17 +627,17 @@ class Component extends DCLogic {
     const st = this.state;
     const ease = 1 - Math.pow(1 - st.t, 3);
     const cur = S[st.step];
-    const TOTAL = 2047;
+    const TOTAL = D.total.conSaldo;
     const sk = DEPS.findIndex((d) => d[0] === st.sel);
     const sd = DEPS[sk];
-    const PRE = [[12, 'Lo que falta a las casi terminadas'], [13, 'El PIM de todas este año'], [9, 'S/ 1,000 millones'], [20, 'Todo']];
+    const PRE = D.PRE;
 
     // ----- mapa de puntos -----
     const { cells, at, DEPD, OBR } = this.PT();
     const PM = {
       saldo: ['Falta ejecutar', (d) => d[2], (v) => M(v), 'dinero pendiente'],
       obras: ['Obras', (d) => d[1], (v) => `${nf.format(v)} obras`, 'obras'],
-      ctrl: ['Controles por obra', (d) => d[3] / d[1], (v) => `${nf1.format(v)} por obra`, 'control'],
+      ctrl: ['Controles por obra', (d) => (d[1] ? d[3] / d[1] : 0), (v) => `${nf1.format(v)} por obra`, 'control'],
     };
     const [pLabel, pGet, pFmt, pWord] = PM[st.pm];
     const PR = ['#c3cdd6', '#93abc4', '#5b84ad', '#2f5f92', '#123a66'];
@@ -664,9 +666,9 @@ class Component extends DCLogic {
     } else if (hov && hov.k === 'd') {
       const d = DEPD[hov.d];
       const rk = Object.values(DEPD).sort((a, b) => pGet(b) - pGet(a)).indexOf(d) + 1;
-      info = { k: `Departamento · puesto ${rk} de 25 en ${pLabel.toLowerCase()}`, t: d[0], v: pFmt(pGet(d)), l: `${nf.format(d[1])} obras · ${M(d[2])} por ejecutar · ${nf.format(d[3])} controles`, w: Math.round((d[2] / 27548) * 100), wl: `${nf1.format((d[2] / 27548) * 100)}% de todo lo que falta ejecutar en el país` };
+      info = { k: `Departamento · puesto ${rk} de ${Object.keys(DEPD).length} en ${pLabel.toLowerCase()}`, t: d[0], v: pFmt(pGet(d)), l: `${nf.format(d[1])} obras · ${M(d[2])} por ejecutar · ${nf.format(d[3])} controles`, w: Math.round((d[2] / D.total.saldo) * 100), wl: `${nf1.format((d[2] / D.total.saldo) * 100)}% de todo lo que falta ejecutar en el país` };
     } else {
-      info = { k: 'Todo el país', t: 'Perú', v: st.pm === 'ctrl' ? '1.9 por obra' : st.pm === 'obras' ? '2,262 obras' : M(27548), l: 'Pasa el cursor por un punto para ver su departamento o una obra.', w: 100, wl: '25 departamentos' };
+      info = { k: 'Todo el país', t: 'Perú', v: st.pm === 'ctrl' ? `${nf1.format(D.total.ctrlObra)} por obra` : st.pm === 'obras' ? `${nf.format(D.total.obras)} obras` : M(D.total.saldo), l: 'Pasa el cursor por un punto para ver su departamento o una obra.', w: 100, wl: `${Object.keys(DEPD).length} departamentos` };
     }
     const setHov = (h) => {
       const cur = this.state.hov;
@@ -692,7 +694,7 @@ class Component extends DCLogic {
         setHov(u ? { k: 'd', d: u } : null);
       },
       ptLeave: () => setHov(null),
-      saldoTxt: `S/ ${nf.format(Math.round(27548 * ease))} millones`,
+      saldoTxt: `S/ ${nf.format(Math.round(D.total.saldo * ease))} millones`,
       step: st.step,
       onRange: (e) => this.go(Number(e.target.value)),
       budgetTxt: M(cur[0]),
@@ -707,9 +709,9 @@ class Component extends DCLogic {
       finTxt: `${nf.format(st.shown)} obras`,
       finLine: st.step === 0 ? 'Sin presupuesto no se termina ninguna.' : `se terminarían con ${M(cur[0])}`,
       finPct: ((cur[1] / TOTAL) * 100).toFixed(1),
-      finNote: `${nf1.format((cur[1] / TOTAL) * 100)}% de las 2,047 obras que tienen saldo pendiente. Hay 215 más sin saldo registrado.`,
+      finNote: `${nf1.format((cur[1] / TOTAL) * 100)}% de las ${nf.format(TOTAL)} obras que tienen saldo pendiente. Hay ${nf.format(D.total.sinSaldo)} más sin saldo registrado.`,
       selT: { name: sd[1], line: `${nf.format(cur[3][sk])} de ${nf.format(sd[5])} obras con saldo se terminan con ${M(cur[0])}.`, w: sd[5] ? Math.round((cur[3][sk] / sd[5]) * 100) : 0 },
-      h1n: nf.format(Math.round(2262 * ease)).replace(/\s/g, ','),
+      h1n: nf.format(Math.round(D.total.obras * ease)).replace(/\s/g, ','),
       ...this.skyVals(DEPS, S, cur, nf, nf1, M),
       tick: [...TICK, ...TICK].map((k) => ({ n: k[0], d: k[2], s: `S/ ${nf.format(Math.round(k[1]))} M` })),
     };

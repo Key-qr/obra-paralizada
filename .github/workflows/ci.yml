@@ -27,3 +27,15 @@ jobs:
           python -c "
           import duckdb; c = duckdb.connect('data/warehouse.duckdb', read_only=True)
           print(c.sql('select * from agg_resumen'))"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Las páginas están al día con web/data
+        run: node scripts/paginas/build.mjs --check
+      - name: Las páginas se generan con otros datos (los sintéticos)
+        run: |
+          python -m pipeline.cli export
+          node scripts/build_puntos.mjs
+          node scripts/paginas/build.mjs

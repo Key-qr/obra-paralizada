@@ -88,7 +88,7 @@ jobs:
         run: |
           git config user.name "obra-paralizada-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add web/data
+          git add web/data web/*.html README.md
           corte=$(python -c "import json;print(json.load(open('web/data/meta.json'))['corte'])")
           git commit -m "datos: informe de obras paralizadas con corte $corte" || echo "Sin cambios"
           git push

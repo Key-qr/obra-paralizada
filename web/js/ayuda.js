@@ -16,7 +16,7 @@
     ["¿Cómo se clasifica el tipo de obra?",
       "Con la clasificación que trae la propia base de la Contraloría (tipo de obra en tres niveles; aquí se usa el segundo). Solo si una obra viene sin tipo se adivina por palabras del nombre: \"educativo\" o \"colegio\" es educación, \"agua potable\" es saneamiento, y así."],
     ["¿Por qué no dice desde cuándo está paralizada cada obra?",
-      "Porque la base de junio de 2026 no trae la fecha de paralización. Lo que sí trae es el año en que empezó la obra, y eso es lo que se usa para medir el tiempo: una obra que empezó en 2012 y sigue sin terminarse lleva más de una década pendiente, aunque no se sepa el mes exacto en que se detuvo."],
+      "Porque la base de la Contraloría no trae la fecha de paralización. Lo que sí trae es el año en que empezó la obra, y eso es lo que se usa para medir el tiempo: una obra que empezó en 2012 y sigue sin terminarse lleva más de una década pendiente, aunque no se sepa el mes exacto en que se detuvo."],
     ["¿Qué es el PIM y por qué importa?",
       "El Presupuesto Institucional Modificado es el presupuesto que una entidad tiene asignado para un proyecto en el año. Una obra paralizada sin PIM no cuenta con recursos para reactivarse ese año. La lista priorizada es otra cosa: es la relación de obras que el Estado eligió para reactivar primero, aprobada por resolución."],
     ["¿Qué es un servicio de control?",

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Obra Paralizada · Servicios de control</title>
-<meta name="description" content="Los 4,386 servicios de control de la Contraloría a las obras paralizadas: tipos, años, órganos, obras más revisadas e informes.">
+<meta name="description" data-n-content="Los {servicios} servicios de control de la Contraloría a las obras paralizadas: tipos, años, órganos, obras más revisadas e informes." content="Los 4,386 servicios de control de la Contraloría a las obras paralizadas: tipos, años, órganos, obras más revisadas e informes.">
 <meta property="og:title" content="Obra Paralizada · Servicios de control">
-<meta property="og:description" content="Los 4,386 servicios de control de la Contraloría a las obras paralizadas: tipos, años, órganos, obras más revisadas e informes.">
+<meta property="og:description" data-n-content="Los {servicios} servicios de control de la Contraloría a las obras paralizadas: tipos, años, órganos, obras más revisadas e informes." content="Los 4,386 servicios de control de la Contraloría a las obras paralizadas: tipos, años, órganos, obras más revisadas e informes.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="vendor/fonts.css" rel="stylesheet">
 <style>
@@ -181,7 +181,7 @@ header nav.sub a{flex:0 0 auto}
     </a>
     <nav class="view-tabs" aria-label="Bases de datos">
       <a href="index.html">Obras paralizadas</a>
-      <a href="control.html" class="on" aria-current="page">Servicios de control <b>4,386</b></a>
+      <a href="control.html" class="on" aria-current="page">Servicios de control <b data-n="servicios">4,386</b></a>
     </nav>
     <nav class="sec-nav" aria-label="Páginas">
       <a href="simulador.html">Simulador</a>
@@ -217,11 +217,11 @@ header nav.sub a{flex:0 0 auto}
 
 <section class="sec" id="panorama">
   <p class="kick">PANORAMA</p>
-  <h2 class="h2 rv" style="margin-bottom: 20px">El 95% es control simultáneo: mientras la obra avanza</h2>
-  <div class="stack rv" role="img" aria-label="Control simultáneo 4,165; posterior 150; previo 71">
-    <span style="flex-grow: 4165; flex-basis: 0; background: #17457a; color: #fff" data-p="Simultáneo: 4,165 servicios, 95% del total"><em>Simultáneo · 4,165</em></span>
-    <span style="flex-grow: 380; flex-basis: 0; background: #e9a21a" data-p="Posterior: 150 servicios, 3.4%"><em>Posterior · 150</em></span>
-    <span style="flex-grow: 280; flex-basis: 0; background: #f4f5f3" data-p="Previo: 71 servicios, 1.6%"><em>Previo · 71</em></span>
+  <h2 class="h2 rv" style="margin-bottom: 20px">El <span data-n="pct_simultaneo">95%</span> es control simultáneo: mientras la obra avanza</h2>
+  <div class="stack rv" role="img" aria-label="{{panoAria}}">
+    <span style="flex-grow: {{pano.0.g}}; flex-basis: 0; background: #17457a; color: #fff" data-p="{{pano.0.p}}"><em>{{pano.0.l}} · {{pano.0.n}}</em></span>
+    <span style="flex-grow: {{pano.1.g}}; flex-basis: 0; background: #e9a21a" data-p="{{pano.1.p}}"><em>{{pano.1.l}} · {{pano.1.n}}</em></span>
+    <span style="flex-grow: {{pano.2.g}}; flex-basis: 0; background: #f4f5f3" data-p="{{pano.2.p}}"><em>{{pano.2.l}} · {{pano.2.n}}</em></span>
   </div>
   <p style="margin: 10px 0 40px; font-size: 14px; color: #5d6468">Posterior y previo se dibujan un poco más anchos de lo que les toca para que se puedan leer.</p>
   <div style="display: flex; flex-wrap: wrap; gap: 48px">
@@ -241,7 +241,7 @@ header nav.sub a{flex:0 0 auto}
         </template>
       </div>
       <div style="display: flex; gap: 6px; margin-top: 6px"><template sc-for list="{{hist}}" as="h" hint-placeholder-count="7"><span style="flex: 1; min-width: 0; text-align: center; font-size: 12px; color: #5d6468">{{h.l}}</span></template></div>
-      <p style="margin: 12px 0 0; font-size: 14px; color: #5d6468">Ninguno, uno, dos… hasta más de 20. 22 obras tuvieron más de 20 servicios de control.</p>
+      <p style="margin: 12px 0 0; font-size: 14px; color: #5d6468">Ninguno, uno, dos… hasta más de 20. <span data-n="mas_20">22</span> obras tuvieron más de 20 servicios de control.</p>
     </div>
   </div>
 </section>
@@ -251,7 +251,7 @@ header nav.sub a{flex:0 0 auto}
 <section class="sec" id="sirve">
   <p class="kick">¿A QUÉ OBRAS LLEGA EL CONTROL?</p>
   <h2 class="h2" style="margin-bottom: 12px; max-width: 22ch">Las revisadas son más grandes y están más avanzadas</h2>
-  <p class="note" style="margin: 0 0 24px">1,239 obras con al menos un servicio de control (azul) frente a 1,023 sin ninguno (gris). Es una relación, no prueba que el control cause el avance.</p>
+  <p class="note" style="margin: 0 0 24px"><span data-n="obras_ctrl">1,239</span> obras con al menos un servicio de control (azul) frente a <span data-n="sin_ctrl">1,023</span> sin ninguno (gris). Es una relación, no prueba que el control cause el avance.</p>
   <div class="rv">
     <div class="mir" style="border-top: 0; padding-bottom: 4px"><b style="color: #17457a; font: 700 18px 'Barlow Condensed', sans-serif">Con control</b><span></span><span></span><span></span><b style="text-align: right; color: #5d6468; font: 700 18px 'Barlow Condensed', sans-serif">Sin control</b></div>
     <template sc-for list="{{mirror}}" as="m" hint-placeholder-count="6">
@@ -285,7 +285,7 @@ header nav.sub a{flex:0 0 auto}
           <div class="brow"><span style="font-size: 14.5px">{{c.n}}</span><span class="track" aria-hidden="true"><i class="grow" style="width: {{c.w}}%; background: {{c.bg}}"></i></span><span style="text-align: right; font: 700 17px 'Barlow Condensed', sans-serif">{{c.v}}</span></div>
         </template>
       </div>
-      <p class="note" style="margin: 12px 0 0; font-size: 14px">Las obras en arbitraje son las más revisadas (74%); las paralizadas por falta de presupuesto, de las menos (44%).</p>
+      <p class="note" style="margin: 12px 0 0; font-size: 14px" data-n="causas_nota">Las obras en arbitraje son las más revisadas (74%); las paralizadas por falta de presupuesto, la causa más común, llegan al 44%.</p>
     </div>
   </div>
 </section>
@@ -495,6 +495,8 @@ header nav.sub a{flex:0 0 auto}
 </div>
 </template>
 <script type="text/x-dc" id="logica">
+// Datos generados por scripts/paginas (make export): no editar a mano.
+const D = /*datos*/{"deps":[["24","Tumbes","TUM",0,0,31,10,8],["20","Piura","PIU",0,1,353,117,73],["06","Cajamarca","CAJ",1,1,182,137,73],["01","Amazonas","AMA",2,1,171,47,32],["16","Loreto","LOR",3,1,25,35,12],["14","Lambayeque","LAM",0,2,181,71,41],["13","La Libertad","LIB",1,2,400,92,66],["22","San Martín","SMA",2,2,73,21,13],["25","Ucayali","UCA",3,2,130,27,18],["02","Áncash","ANC",1,3,432,181,104],["10","Huánuco","HUC",2,3,146,75,46],["19","Pasco","PAS",3,3,52,35,24],["07","Callao","CAL",0,4,26,6,6],["15","Lima","LIM",1,4,312,171,92],["12","Junín","JUN",2,4,125,88,56],["08","Cusco","CUS",3,4,371,370,154],["17","Madre de Dios","MDD",4,4,51,33,23],["11","Ica","ICA",1,5,72,28,19],["09","Huancavelica","HVC",2,5,130,87,55],["03","Apurímac","APU",3,5,150,89,56],["21","Puno","PUN",4,5,181,213,83],["05","Ayacucho","AYA",2,6,154,150,71],["04","Arequipa","ARE",3,6,245,101,62],["18","Moquegua","MOQ",4,6,90,38,15],["23","Tacna","TAC",4,7,303,40,37]],"acc":[["Control concurrente",2054],["Orientación de oficio",1650],["Visita de control",260],["Acción simultánea",111],["Control preventivo a obras paralizadas",89],["Auditoría de cumplimiento",72]],"years":[[2015,16,12,4],[2016,14,10,4],[2017,381,158,223],[2018,386,314,72],[2019,452,79,373],[2020,168,88,80],[2021,643,171,472],[2022,292,215,77],[2023,461,366,95],[2024,964,810,154],[2025,453,337,116],[2026,156,98,58]],"mat":[[0,0,0,16,130,92,217,204,356,630,323,86],[0,0,327,249,290,23,380,28,41,264,31,17],[5,2,17,31,19,24,18,21,35,42,33,13],[0,6,29,73,3,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,54,35]],"matN":["Control concurrente","Orientación de oficio","Visita de control","Acción simultánea","Control preventivo a obras paralizadas"],"gap":[[-3,145],[-2,126],[-1,201],[0,732],[1,1113],[2,633],[3,366],[4,331],[5,190],[6,149],[7,102],[8,89],[9,57],[10,39],[11,39],[12,26],[13,10],[15,2]],"gapMed":1,"hist":[[1023,"0"],[562,"1"],[248,"2"],[226,"3-5"],[135,"6-10"],[46,"11-20"],[22,"21+"]],"sizes":[["Menos de S/ 1 M",1298,45.5],["S/ 1-5 M",545,59.6],["S/ 5-20 M",267,72.3],["S/ 20-100 M",110,88.2],["Más de S/ 100 M",42,81]],"causas":[["Discrepancias, controversias y arbitraje",74.1],["Disponibilidad de terreno",65.5],["Incumplimiento de contrato",65.4],["Deficiencia en el expediente técnico",60.4],["Incumplimiento del pago de valorizaciones",56.9],["Falta de permisos y licencias",52.1],["Eventos climáticos",50.6],["Conflictos sociales",50],["Abandono de obra",48.1],["Falta de recursos financieros y liquidez",43.7],["Desabastecimiento de materiales",36.9]],"ent":[["Ministerio de Vivienda, Construcción y Saneamiento",207],["Provías Descentralizado",166],["Ministerio de Transportes y Comunicaciones",166],["Gobierno Regional Arequipa",117],["Provías Nacional",114],["Gobierno Regional Áncash",83]],"mir":[["Avance mediano",59.8,54.4,"%"],["Costo mediano",5.15,1.3,"M"],["Lo que les falta (mediana)",1.14,0.37,"M"],["Al 90% o más",13.4,11.7,"%"],["Con presupuesto este año",39.6,25.2,"%"],["En la lista priorizada",9.2,5,"%"]],"masRev":[["Represa y canal Pancán",102,"Áncash · falta S/ 350 mil"],["Canal de conducción Vilachaullani - Calachaca - Chuapalca",81,"Tacna · falta S/ 202.5 M"],["Energía eléctrica por sistema convencional en la comunidad de Jaccas",63,"Cusco · falta S/ 39 mil"],["Servicios de salud del Hospital Regional de Pucallpa",56,"Ucayali · falta S/ 190.9 M"],["Carretera variante de Uchumayo",54,"Arequipa · falta S/ 73 M"]],"sinCtrl":[["Terminal terrestre municipal de Jesús","S/ 1.3 mil M","Huánuco · 94% de avance"],["Sistema integral de agua potable y alcantarillado","S/ 365.2 M","Huánuco · 27.6% de avance"],["Acciones de comando en los puestos de los batallones de selva","S/ 336.8 M","Loreto · 0.9% de avance"],["Obra principal del proyecto de servicios de salud","S/ 283.9 M","La Libertad · 0.7% de avance"],["Establecimiento de salud Simón Bolívar","S/ 282.4 M","Cajamarca · 0.3% de avance"]],"pano":[{"n":"4,165","l":"Simultáneo","g":4165,"p":"Simultáneo: 4,165 servicios, 95% del total"},{"n":"150","l":"Posterior","g":382,"p":"Posterior: 150 servicios, 3.4%"},{"n":"71","l":"Previo","g":382,"p":"Previo: 71 servicios, 1.6%"}],"c":[4386,1239,1023,3630],"txt":{"pct_simultaneo":"95%","mas_20":"22","sin_ctrl":"1,023","causas_nota":"Las obras en arbitraje son las más revisadas (74%); las paralizadas por falta de presupuesto, la causa más común, llegan al 44%."}}/*fin*/;
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -526,24 +528,24 @@ class Component extends DCLogic {
   componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.yt); window.removeEventListener('scroll', this.onScroll); }
   // [ubigeo, nombre, abreviatura, columna, fila, servicios, obras, obras revisadas]
   DEPS() {
-    return [["24","Tumbes","TUM",0,0,31,10,8],["20","Piura","PIU",0,1,353,117,73],["06","Cajamarca","CAJ",1,1,182,137,73],["01","Amazonas","AMA",2,1,171,47,32],["16","Loreto","LOR",3,1,25,35,12],["14","Lambayeque","LAM",0,2,181,71,41],["13","La Libertad","LIB",1,2,400,92,66],["22","San Martín","SMA",2,2,73,21,13],["25","Ucayali","UCA",3,2,130,27,18],["02","Áncash","ANC",1,3,432,181,104],["10","Huánuco","HUC",2,3,146,75,46],["19","Pasco","PAS",3,3,52,35,24],["07","Callao","CAL",0,4,26,6,6],["15","Lima","LIM",1,4,312,171,92],["12","Junín","JUN",2,4,125,88,56],["08","Cusco","CUS",3,4,371,370,154],["17","Madre de Dios","MDD",4,4,51,33,23],["11","Ica","ICA",1,5,72,28,19],["09","Huancavelica","HVC",2,5,130,87,55],["03","Apurímac","APU",3,5,150,89,56],["21","Puno","PUN",4,5,181,213,83],["05","Ayacucho","AYA",2,6,154,150,71],["04","Arequipa","ARE",3,6,245,101,62],["18","Moquegua","MOQ",4,6,90,38,15],["23","Tacna","TAC",4,7,303,40,37]];
+    return D.deps;
   }
   newRound() {
-    const D = this.DEPS().filter((d) => d[6] >= 10);
+    const pool = this.DEPS().filter((d) => d[6] >= 10);
     const ratio = (d) => d[5] / d[6];
     let a, b;
     do {
-      a = D[Math.floor(Math.random() * D.length)];
-      b = D[Math.floor(Math.random() * D.length)];
+      a = pool[Math.floor(Math.random() * pool.length)];
+      b = pool[Math.floor(Math.random() * pool.length)];
     } while (a === b || Math.abs(ratio(a) - ratio(b)) < 0.15);
     this.setState({ g: [a[0], b[0]], gPick: null });
   }
   playYears() {
     clearInterval(this.yt);
-    this.setState({ py: 2015, year: null });
+    this.setState({ py: D.years[0][0], year: null });
     this.yt = setInterval(() => {
       const n = this.state.py + 1;
-      if (n > 2026) { clearInterval(this.yt); setTimeout(() => this.setState({ py: null }), 1800); return; }
+      if (n > D.years[D.years.length - 1][0]) { clearInterval(this.yt); setTimeout(() => this.setState({ py: null }), 1800); return; }
       this.setState({ py: n });
     }, 550);
   }
@@ -560,15 +562,15 @@ class Component extends DCLogic {
   }
   renderVals() {
     const SPIC = 'http://apps8.contraloria.gob.pe/SPIC/srvDownload/ViewPDF?CRES_CODIGO=';
-    const ACC = [["Control concurrente",2054],["Orientación de oficio",1650],["Visita de control",260],["Acción simultánea",111],["Control preventivo a obras paralizadas",89],["Auditoría de cumplimiento",72]];
-    const YEARS = [[2015,16,12,4],[2016,14,10,4],[2017,381,158,223],[2018,386,314,72],[2019,452,79,373],[2020,168,88,80],[2021,643,171,472],[2022,292,215,77],[2023,461,366,95],[2024,964,810,154],[2025,453,337,116],[2026,156,98,58]];
-    const MAT_N = ['Control concurrente', 'Orientación de oficio', 'Visita de control', 'Acción simultánea', 'Control preventivo a obras paralizadas'];
-    const MAT = [[0,0,0,16,130,92,217,204,356,630,323,86],[0,0,327,249,290,23,380,28,41,264,31,17],[5,2,17,31,19,24,18,21,35,42,33,13],[0,6,29,73,3,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,54,35]];
-    const GAP = [[-3,145],[-2,126],[-1,201],[0,732],[1,1113],[2,633],[3,366],[4,331],[5,190],[6,149],[7,102],[8,89],[9,57],[10,39],[11,39],[12,26],[13,10],[15,2]];
-    const HIST = [[1023,'0'],[562,'1'],[248,'2'],[226,'3-5'],[135,'6-10'],[46,'11-20'],[22,'21+']];
-    const SIZES = [['Menos de S/ 1 M',1298,45.5],['S/ 1-5 M',545,59.6],['S/ 5-20 M',267,72.3],['S/ 20-100 M',110,88.2],['Más de S/ 100 M',42,81.0]];
-    const CAUS = [["Discrepancias, controversias y arbitraje",74.1],["Disponibilidad de terreno",65.5],["Incumplimiento de contrato",65.4],["Deficiencia en el expediente técnico",60.4],["Incumplimiento del pago de valorizaciones",56.9],["Falta de permisos y licencias",52.1],["Eventos climáticos",50.6],["Conflictos sociales",50.0],["Abandono de obra",48.1],["Falta de recursos financieros y liquidez",43.7],["Desabastecimiento de materiales",36.9]];
-    const ENT = [["Ministerio de Vivienda, Construcción y Saneamiento",207],["Provías Descentralizado",166],["Ministerio de Transportes y Comunicaciones",166],["Gobierno Regional Arequipa",117],["Provías Nacional",114],["Gobierno Regional Áncash",83]];
+    const ACC = D.acc;
+    const YEARS = D.years;
+    const MAT_N = D.matN;
+    const MAT = D.mat;
+    const GAP = D.gap;
+    const HIST = D.hist;
+    const SIZES = D.sizes;
+    const CAUS = D.causas;
+    const ENT = D.ent;
     const INF = [
       [2024,"Control simultáneo","Visita de control","Liquidación de obra y ejecución de laudos arbitrales del Consorcio Libertadores","008-2024-OCI/0052-SVC","Ministerio de Desarrollo Agrario y Riego","Construcción de represa y sistema de riego Tantar","Ayacucho","2024CSI005200008"],
       [2021,"Control simultáneo","Control concurrente","Ejecución de la obra Mejoramiento colectores quebradas Saphy, Av. Sol, Tullumayu y Av. Ejército","009-2021-OCI/0385-SCC","Municipalidad Provincial del Cusco","Mejoramiento colectores quebradas Saphy, Av. Sol, Tullumayo y Av. Ejército","Cusco","2021CSI038500044"],
@@ -646,17 +648,12 @@ class Component extends DCLogic {
     const labels = { panorama: 'Panorama', sirve: '¿A qué obras llega?', donde: 'Dónde', cuando: 'Cuándo', juego: 'Juego', obras: 'Obras y entidades', azar: 'Al azar', buscar: 'Buscar' };
     const accMax = ACC[0][1];
     const hMax = HIST[0][0];
-    const MIR = [
-      ['Avance mediano', 59.8, 54.4, (v) => `${nf1.format(v)}%`],
-      ['Costo mediano', 5.15, 1.3, (v) => `S/ ${nf1.format(v)} M`],
-      ['Lo que les falta (mediana)', 1.14, 0.37, (v) => `S/ ${nf1.format(v)} M`],
-      ['Al 90% o más', 13.4, 11.7, (v) => `${nf1.format(v)}%`],
-      ['Con presupuesto este año', 39.6, 25.2, (v) => `${nf1.format(v)}%`],
-      ['En la lista priorizada', 9.2, 5.0, (v) => `${nf1.format(v)}%`],
-    ];
+    const fmtMir = { '%': (v) => `${nf1.format(v)}%`, M: (v) => `S/ ${nf1.format(v)} M` };
+    const MIR = D.mir.map(([l, a, b, u]) => [l, a, b, fmtMir[u]]);
     return {
       subnav: Object.keys(labels).map((k) => ({ href: `#${k}`, label: labels[k], cls: k === st.active ? 'on' : '' })),
-      c1: n(4386), c2: n(1239), c3: n(1023), c4: n(3630),
+      c1: n(D.c[0]), c2: n(D.c[1]), c3: n(D.c[2]), c4: n(D.c[3]),
+      pano: D.pano, panoAria: `Control simultáneo ${D.pano[0].n}; posterior ${D.pano[1].n}; previo ${D.pano[2].n}`,
       acciones: ACC.map((a) => ({ n: a[0], w: ((a[1] / accMax) * 100).toFixed(1), v: nf.format(a[1]) })),
       hist: HIST.map((h, i) => ({ n: nf.format(h[0]), l: h[1], h: Math.max(2, Math.round((h[0] / hMax) * 100)), c: i === 0 ? '#9aa1a5' : '#17457a' })),
       mirror: MIR.map(([l, a, b, f]) => { const m = Math.max(a, b); return { l, a: f(a), b: f(b), wa: ((a / m) * 100).toFixed(1), wb: ((b / m) * 100).toFixed(1) }; }),
@@ -665,7 +662,7 @@ class Component extends DCLogic {
         cls: i === st.size ? 'szc on' : 'szc', aria: `${s[0]}: ${nf1.format(s[2])}% de ${nf.format(s[1])} obras revisadas`,
         pick: () => this.setState({ size: i }),
       })),
-      sizeLine: `${sz[0]}: ${nf.format(sz[1])} obras, ${nf1.format(sz[2])}% tuvo al menos un control. ${st.size === 0 ? 'Las chicas son la mayoría y menos de la mitad fue revisada.' : st.size >= 3 ? 'En las grandes, casi todas pasan por control.' : 'A más dinero en juego, más control.'}`,
+      sizeLine: `${sz[0]}: ${nf.format(sz[1])} obras, ${nf1.format(sz[2])}% tuvo al menos un control. ${st.size === 0 ? `Las chicas son la mayoría y ${sz[2] < 50 ? 'menos' : 'más'} de la mitad fue revisada.` : st.size >= 3 ? 'En las grandes, casi todas pasan por control.' : 'A más dinero en juego, más control.'}`,
       causas: CAUS.map((c) => ({ n: c[0], v: `${nf1.format(c[1])}%`, w: c[1].toFixed(1), bg: c[1] >= 60 ? '#17457a' : c[1] < 45 ? '#9aa1a5' : '#5b84ad' })),
       dMetrics: Object.keys(DM).map((k) => ({ l: DM[k][0], cls: k === st.dm ? 'on' : '', pick: () => this.setState({ dm: k }) })),
       tiles,
@@ -677,7 +674,7 @@ class Component extends DCLogic {
       dTop: order.slice(0, 5).map((d) => ({ n: d[1], v: dFmt(dGet(d)) })),
       playYears: () => this.playYears(),
       cumTxt: py ? `${py}: ${nf.format(cum)} servicios` : `${nf.format(cum)} servicios`,
-      cumNote: py ? 'Acumulados desde 2015.' : 'Clic en un año para filtrar los informes del buscador.',
+      cumNote: py ? `Acumulados desde ${D.years[0][0]}.` : 'Clic en un año para filtrar los informes del buscador.',
       oTot: st.org ? '' : 'on', oOrg: st.org ? 'on' : '', orgView: st.org,
       showTot: () => this.setState({ org: false }), showOrg: () => this.setState({ org: true }),
       years: YEARS.map((y) => ({
@@ -710,7 +707,7 @@ class Component extends DCLogic {
       })),
       gapLine: gSel[0] < 0
         ? `${nf.format(gSel[1])} servicios son de ${Math.abs(gSel[0])}${gSel[0] === -3 ? ' o más' : ''} año${gSel[0] === -1 ? '' : 's'} antes del año de inicio registrado: controles previos o fechas que no cuadran en la fuente.`
-        : `${nf.format(gSel[1])} servicios llegaron ${gSel[0] === 0 ? 'el mismo año en que empezó la obra' : `${gSel[0]}${gSel[0] === 15 ? ' o más' : ''} año${gSel[0] === 1 ? '' : 's'} después del inicio`}. La mediana es 1 año.`,
+        : `${nf.format(gSel[1])} servicios llegaron ${gSel[0] === 0 ? 'el mismo año en que empezó la obra' : `${gSel[0]}${gSel[0] === 15 ? ' o más' : ''} año${gSel[0] === 1 ? '' : 's'} después del inicio`}. La mediana es ${D.gapMed} año${D.gapMed === 1 ? '' : 's'}.`,
       streak: [0, 1, 2, 3, 4].map((i) => ({ cls: i < st.gStreak ? 'on' : '' })),
       gStreak: st.gStreak, gBest: st.gBest,
       gOpts: [ga, gb].map((d) => ({
@@ -722,20 +719,8 @@ class Component extends DCLogic {
       gMsg: !st.gPick ? 'Elige uno.' : st.gPick === winner ? '¡Bien! Sigue la racha.' : 'No. La racha vuelve a cero.',
       gNext: () => this.newRound(),
       gNextLabel: st.gPick ? 'Siguiente pareja' : 'Saltar',
-      masRev: [
-        ["Reconstrucción y ampliación de represa y canal Pancán", 102, "Áncash · falta S/ 350 mil"],
-        ["Canal de conducción Vilachaullani - Calachaca - Chuapalca", 81, "Tacna · falta S/ 202.5 M"],
-        ["Energía eléctrica por sistema convencional en la comunidad de Jaccas", 63, "Cusco · falta S/ 39 mil"],
-        ["Servicios de salud del Hospital Regional de Pucallpa", 56, "Ucayali · falta S/ 190.9 M"],
-        ["Carretera variante de Uchumayo", 54, "Arequipa · falta S/ 73 M"],
-      ].map((o) => ({ n: o[0], c: o[1], m: o[2] })),
-      sinCtrl: [
-        ["Terminal terrestre municipal en la localidad de Jesús", "S/ 1.3 mil M", "Huánuco · 94% de avance"],
-        ["Sistema integral de agua potable y alcantarillado", "S/ 365.2 M", "Huánuco · 27.6% de avance"],
-        ["Acciones de comando en los puestos de los batallones de selva", "S/ 336.8 M", "Loreto · 0.9% de avance"],
-        ["Obra principal del proyecto de servicios de salud", "S/ 283.9 M", "La Libertad · 0.7% de avance"],
-        ["Establecimiento de salud Simón Bolívar", "S/ 282.4 M", "Cajamarca · 0.3% de avance"],
-      ].map((o) => ({ n: o[0], c: o[1], m: o[2] })),
+      masRev: D.masRev.map((o) => ({ n: o[0], c: o[1], m: o[2] })),
+      sinCtrl: D.sinCtrl.map((o) => ({ n: o[0], c: o[1], m: o[2] })),
       entidades: ENT.map((e) => ({ n: e[0], v: nf.format(e[1]), w: ((e[1] / ENT[0][1]) * 100).toFixed(1) })),
       lotCls: `lot${st.lotOn ? ' on' : ''}${st.lotSpin ? ' spin' : ''}`,
       lot: { anio: L[0], tipo: L[1], acc: L[2], t: L[3], num: L[4], org: L[5], obra: L[6], dep: L[7], url: `${SPIC}${L[8]}&TIPOARCHIVO=ADJUNTO` },

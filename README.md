@@ -1,7 +1,7 @@
 <h1 align="center">Obra Paralizada</h1>
 
 <p align="center">
-  <b>2,262 obras públicas paralizadas en el Perú y S/ 27.5 mil millones por ejecutar.</b><br>
+  <b><!--n:obras-->2,262<!--/n--> obras públicas paralizadas en el Perú y S/ <!--n:saldo_mil-->27.5<!--/n--> mil millones por ejecutar.</b><br>
   Un sitio para ver dónde están, por qué se paralizaron, cuánto costaría terminarlas y qué revisó la Contraloría en cada una.
 </p>
 
@@ -25,9 +25,9 @@
   <br><sub>La portada. Cada punto es una obra: caen en el mapa del Perú y con el scroll se reordenan por avance físico, causa de paralización y año de inicio. Termina en la cinta con las obras de más dinero pendiente.</sub>
 </p>
 
-| 2,262 | S/ 27.5 mil millones | 286 | 4,386 |
+| <!--n:obras-->2,262<!--/n--> | S/ <!--n:saldo_mil-->27.5<!--/n--> mil millones | <!--n:casi-->286<!--/n--> | <!--n:servicios-->4,386<!--/n--> |
 |:---:|:---:|:---:|:---:|
-| obras paralizadas (Anexo N.° 01) | por ejecutar | están al 90% o más; terminarlas costaría S/ 2,605 millones | servicios de control a 1,239 obras (Anexo N.° 02) |
+| obras paralizadas (Anexo N.° 01) | por ejecutar | están al 90% o más; terminarlas costaría S/ <!--n:casi_saldo-->2,605<!--/n--> millones | servicios de control a <!--n:obras_ctrl-->1,239<!--/n--> obras (Anexo N.° 02) |
 
 ## En corto
 
@@ -37,7 +37,7 @@
 
 ## El problema
 
-La Contraloría publica cada trimestre el *Informe de obras paralizadas en el territorio nacional*. Según el último informe, a junio de 2026 hay 2,262 obras paralizadas y el 65% se quedó con más de la mitad del avance físico ([Gestión, ago. 2026](https://gestion.pe/economia/hay-mas-obras-paralizadas-con-esta-caracteristica-que-esperar-ahora-con-el-nino-este-es-el-reto-del-gobierno-de-keiko-fujimori-noticia/)).
+La Contraloría publica cada trimestre el *Informe de obras paralizadas en el territorio nacional*. En el informe a junio de 2026 contó 2,262 obras paralizadas, y el 65% se quedó con más de la mitad del avance físico ([Gestión, ago. 2026](https://gestion.pe/economia/hay-mas-obras-paralizadas-con-esta-caracteristica-que-esperar-ahora-con-el-nino-este-es-el-reto-del-gobierno-de-keiko-fujimori-noticia/)).
 
 El dato es público, pero viene en un PDF de 70+ páginas y dos Excel anexos que cambian de formato entre informes. Para saber qué está paralizado en tu distrito tienes que descargarlo, filtrarlo a mano y saber leer un ubigeo. Este proyecto arma un pipeline que lo descarga y lo limpia solo, y una web donde se entiende con el mouse.
 
@@ -58,7 +58,7 @@ La portada es la historia de arriba y termina en la cinta de obras. Al buscar tu
 - **Mapa coroplético** en tres niveles, coloreado por saldo por ejecutar o por número de obras, en 2D o 3D.
 - **Filtrar** por nivel de gobierno, causa de paralización, tipo de obra, sector, si tiene presupuesto asignado este año y obras con más de 50% de avance. Todo lo de la página se recalcula con los filtros.
 - **Ficha de cada obra** con entidad, ubicación, costo, avance, año de inicio, causa, tipo, presupuesto del año (PIM), si está en la lista priorizada (con enlace a la resolución), informe de estado situacional, código Infobras, CUI y cuántos servicios de control tuvo, con un botón que lleva a sus informes. Con el CUI salen dos enlaces al MEF: **Ver más en el SSI** (Sistema de Seguimiento de Inversiones) y **Seguimiento de la inversión** (formato 12-B), también en la ficha de Comparar.
-- **Servicios de control (pestaña aparte):** los 4,386 servicios del Anexo N.° 02 por tipo de control, tipo de acción, año y órgano que lo hizo; las obras más revisadas; las obras con más dinero pendiente que nunca tuvieron un control; y un buscador de informes por texto, departamento, tipo y año, con enlace al PDF en el sistema de la Contraloría.
+- **Servicios de control (pestaña aparte):** los <!--n:servicios-->4,386<!--/n--> servicios del Anexo N.° 02 por tipo de control, tipo de acción, año y órgano que lo hizo; las obras más revisadas; las obras con más dinero pendiente que nunca tuvieron un control; y un buscador de informes por texto, departamento, tipo y año, con enlace al PDF en el sistema de la Contraloría.
 - **"A un paso de terminar":** obras con 90%+ de avance, las que necesitan menos inversión para terminarse.
 - **Qué se dejó de construir:** los tipos de obra de la clasificación oficial (transporte terrestre, saneamiento, educación, atención médica, riego…). Cada tipo muestra cuántas obras hay, cuánto falta y su avance mediano; es también un filtro del mapa.
 - **Datos que destacan:** la obra con más monto pendiente, la de mayor antigüedad, la que se detuvo casi terminada, la que tuvo más servicios de control, la entidad y el distrito con más obras, el departamento con más monto pendiente.
@@ -114,7 +114,7 @@ Dos departamentos frente a frente. En **Obra por obra** cada obra es un punto (a
 </tr>
 </table>
 
-Los 4,386 servicios del Anexo N.° 02: tipos de control, obras con y sin control, mapa de cuadros, **reproductor año por año**, mapa de calor, un juego de cartas para adivinar, las obras y entidades más revisadas, un informe al azar y un **buscador de informes** con enlace al PDF en el sistema de la Contraloría.
+Los <!--n:servicios-->4,386<!--/n--> servicios del Anexo N.° 02: tipos de control, obras con y sin control, mapa de cuadros, **reproductor año por año**, mapa de calor, un juego de cartas para adivinar, las obras y entidades más revisadas, un informe al azar y un **buscador de informes** con enlace al PDF en el sistema de la Contraloría.
 
 ### 6 · Análisis y 7 · Cómo se hizo
 
@@ -278,9 +278,11 @@ make geo                        # límites del INEI simplificados
 
 **Dependencias del front servidas desde el mismo dominio.** MapLibre y las fuentes van en `web/vendor`. Sin CDNs de terceros: no se filtran visitas a otros servidores y el sitio no se cae si un CDN falla.
 
-**La base de servicios de control en su propia pestaña.** Son 4,386 filas con otra granularidad (servicio, no obra). Meterlas en la vista de obras la habría vuelto ilegible; la ficha de cada obra muestra cuántos controles tuvo y lleva a la pestaña ya filtrada (`#control=<código Infobras>`), que se arma recién la primera vez que se abre.
+**La base de servicios de control en su propia pestaña.** Son <!--n:servicios-->4,386<!--/n--> filas con otra granularidad (servicio, no obra). Meterlas en la vista de obras la habría vuelto ilegible; la ficha de cada obra muestra cuántos controles tuvo y lleva a la pestaña ya filtrada (`#control=<código Infobras>`), que se arma recién la primera vez que se abre.
 
-**Año de inicio y no fecha de paralización.** El Excel de junio de 2026 no trae la fecha en que cada obra se paralizó, pero sí el año en que empezó. La historia, la línea de tiempo y el comparador usan ese dato y lo dicen así, en vez de inventar cuánto tiempo lleva paralizada.
+**Año de inicio y no fecha de paralización.** Los Excel de la Contraloría no traen la fecha en que cada obra se paralizó, pero sí el año en que empezó. La historia, la línea de tiempo y el comparador usan ese dato y lo dicen así, en vez de inventar cuánto tiempo lleva paralizada.
+
+**Las cifras de las páginas salen del pipeline, no están escritas a mano.** Cada página trae sus datos resumidos dentro del HTML (por departamento, por causa, por año, los pasos del simulador), así no hace pedidos extra y carga rápido en un celular. `scripts/paginas/` los calcula desde `web/data/*.json` y los reescribe en cada `make export`: un bloque `const D = /*datos*/{...}/*fin*/;` en la lógica de cada página y los textos marcados con el atributo `data-n` (o con un comentario `n:` en este README). Los nombres cortos de obras y entidades que salen en titulares están en `scripts/paginas/nombres_cortos.json`; si entra una obra nueva, el nombre se recorta solo. CI corre `node scripts/paginas/build.mjs --check` para que nunca se publique una página desfasada de sus datos, y vuelve a generarlas con los datos sintéticos para comprobar que aguantan otro informe.
 
 **Un runtime propio en vez de React.** Cada página es una plantilla HTML con huecos (`{{valor}}`), listas (`sc-for`) y condicionales (`sc-if`), más una clase con `renderVals()` y `setState()`. `web/js/dc.js` arma el árbol nuevo en cada cambio y lo compara nodo por nodo con el que está en pantalla, así los elementos se reutilizan y las transiciones de CSS (los puntos que viajan, las barras que crecen) funcionan. Son unas 200 líneas, sin dependencias ni paso de build.
 
@@ -296,9 +298,8 @@ make geo                        # límites del INEI simplificados
 
 - Los límites distritales son los del INEI (2007): 1,834 distritos. Los creados después se ubican a nivel de su provincia. Ocho distritos (entre ellos Santa Anita y La Punta) no tienen polígono en la fuente; se pueden buscar y cuentan en los totales, pero no se pintan en el mapa distrital.
 - Los montos y causas los reportan las propias entidades a Infobras. Pueden tener errores.
-- 178 obras vienen con costo y saldo en cero (a veces el monto de un proyecto quedó en otra de sus fichas). La página las muestra como "Sin monto reportado" en vez de "S/ 0".
-- 756 servicios de control no traen enlace a su informe en la base; se muestran sin botón de PDF.
-- Las seis páginas que acompañan al explorador traen sus cifras resumidas (por departamento, por causa, por año, los pasos del simulador) escritas en el código con los datos de junio de 2026. El pipeline semanal actualiza `web/data/*.json`, que usan el explorador y las vistas de puntos, pero esas cifras se tienen que regenerar a mano cuando salga un informe nuevo.
+- <!--n:sin_monto-->178<!--/n--> obras vienen con costo y saldo en cero (a veces el monto de un proyecto quedó en otra de sus fichas). La página las muestra como "Sin monto reportado" en vez de "S/ 0".
+- <!--n:sin_url-->756<!--/n--> servicios de control no traen enlace a su informe en la base; se muestran sin botón de PDF.
 - Que una obra esté paralizada solo indica que no registra avance. La página no atribuye responsabilidades a ninguna persona ni entidad, y muchas obras vienen de gestiones anteriores.
 
 ## Estructura

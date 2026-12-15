@@ -142,7 +142,7 @@ header nav.sub a{flex:0 0 auto}
     </a>
     <nav class="view-tabs" aria-label="Bases de datos">
       <a href="index.html">Obras paralizadas</a>
-      <a href="control.html">Servicios de control <b>4,386</b></a>
+      <a href="control.html">Servicios de control <b data-n="servicios">4,386</b></a>
     </nav>
     <nav class="sec-nav" aria-label="Páginas">
       <a href="simulador.html">Simulador</a>
@@ -198,7 +198,7 @@ header nav.sub a{flex:0 0 auto}
     </template>
   </div>
   </div>
-  <p style="margin: 20px 0 0; color: #5d6468; max-width: 70ch">Causa declarada por la entidad ante la Contraloría. Por número de obras, la causa más frecuente es la falta de recursos (625); por monto, el incumplimiento de contrato: son menos obras, pero mucho más grandes.</p>
+  <p style="margin: 20px 0 0; color: #5d6468; max-width: 70ch" data-n="causas_nota">Causa declarada por la entidad ante la Contraloría. Por número de obras, la causa más frecuente es la falta de recursos (625); por monto, el incumplimiento de contrato: son menos obras, pero mucho más grandes.</p>
 </section>
 
 <div class="tape" aria-hidden="true"></div>
@@ -284,12 +284,12 @@ header nav.sub a{flex:0 0 auto}
       <p style="margin: 16px 0 0; font-size: 14px; color: #b9c2c8">Pasa el cursor por las columnas.</p>
     </div>
   </div>
-  <p style="margin: 20px 0 0; color: #5d6468; max-width: 70ch">La mitad empezó en 2020 o antes y 531 obras empezaron hace diez años o más. La base no trae la fecha de paralización, así que se mide por el año de inicio.</p>
+  <p style="margin: 20px 0 0; color: #5d6468; max-width: 70ch">La mitad empezó en <span data-n="mediana_ini">2020</span> o antes y <span data-n="diez_anios">531</span> obras empezaron hace diez años o más. La base no trae la fecha de paralización, así que se mide por el año de inicio.</p>
 </section>
 
 <section class="sec" id="quien" style="padding-top: 24px">
   <p class="kick">Quién las ejecuta</p>
-  <h2 class="h2" style="margin-bottom: 28px; max-width: 20ch">Las municipalidades tienen dos de cada tres obras, pero el Gobierno nacional tiene el 58% del dinero</h2>
+  <h2 class="h2" style="margin-bottom: 28px; max-width: 20ch" data-n="gob_titulo">Las municipalidades tienen dos de cada tres obras, pero el Gobierno nacional tiene el 58% del dinero</h2>
   <div style="display: grid; gap: 22px; max-width: 900px">
     <template sc-for list="{{gob}}" as="g" hint-placeholder-count="3">
       <div class="rv" style="display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr); gap: 16px; align-items: center">
@@ -342,10 +342,12 @@ header nav.sub a{flex:0 0 auto}
 </div>
 </template>
 <script type="text/x-dc" id="logica">
+// Datos generados por scripts/paginas (make export): no editar a mano.
+const D = /*datos*/{"total":{"obras":2262,"saldo":27548},"causas":[["Incumplimiento de contrato",592,15452.7],["Deficiencia en el expediente técnico",164,3616],["Discrepancias, controversias y arbitraje",185,2704.3],["Falta de recursos financieros y liquidez",625,1393],["Abandono de obra",104,968.7],["Disponibilidad de terreno",58,811.3],["Otros",158,604.3],["Falta de permisos y licencias",48,550.1],["Conflictos sociales",74,388.4],["Incumplimiento del pago de valorizaciones",72,359.1],["Interferencias",30,333.2],["Eventos climáticos",81,293.6]],"tipos":[["Otra infraestructura",248,6990.9,48.4],["Transporte terrestre",438,5977.6,50.2],["Saneamiento urbano y rural",444,4034.7,65.3],["Atención médica",58,2732.2,45.1],["Riego",271,1695.1,54.9],["Educación básica",149,1311.2,66.3],["Comunicaciones y telecomunicaciones",12,1191.3,16.4],["Agrario",26,744.5,74.2],["Readaptación social",3,719.6,25.8],["Transporte urbano",167,471.6,61.2]],"anios":[[2007,1,0.1],[2008,4,135.8],[2009,7,7],[2010,11,10.4],[2011,29,380.2],[2012,72,149.4],[2013,78,545.4],[2014,110,1971.4],[2015,99,171.6],[2016,120,2248.6],[2017,137,2417],[2018,166,3351.8],[2019,158,1762.2],[2020,176,1608.2],[2021,226,1347.2],[2022,368,1927],[2023,204,1902.9],[2024,151,6214.5],[2025,94,1175.4],[2026,6,6.1]],"av":[212,158,169,197,201,227,254,239,265,286],"th":[[0,2208,27313.8],[5,2056,23723.9],[10,1996,22424.8],[15,1921,21197.2],[20,1838,18653.3],[25,1766,18311],[30,1669,16851.6],[35,1569,15554.5],[40,1472,14521.5],[45,1363,9167.1],[50,1271,7889.8],[55,1154,6545.9],[60,1044,6038.2],[65,919,5745.2],[70,790,5057.3],[75,669,4297.9],[80,551,3473.5],[85,417,3117.1],[90,286,2605.2],[95,158,716.6],[100,23,310.6]],"opts":["Falta de recursos financieros y liquidez","Incumplimiento de contrato","Discrepancias, controversias y arbitraje","Deficiencia en el expediente técnico"],"hotY":2022,"gob":[{"n":"Municipalidades","o":68.2,"s":25,"ol":"68.2%","sl":"25%"},{"n":"Gobiernos regionales","o":14.3,"s":17.3,"ol":"14.3%","sl":"17.3%"},{"n":"Gobierno nacional","o":17.5,"s":57.7,"ol":"17.5%","sl":"57.7%"}],"rec":[{"k":"La obra con más dinero pendiente","v":"S/ 4.8 mil M","n":"Reubicación del complejo de adiestramiento canino de la DIRANDRO","s":"Santa Rosa, Lima"},{"k":"La obra de mayor antigüedad","v":"Empezó en 2007","n":"Canal de irrigación Puka Cruz","s":"Huayllapampa, Recuay, Áncash. Avance 84.9%"},{"k":"Se paralizó casi terminada","v":"99.9%","n":"Agua potable y alcantarillado de Quillabamba","s":"Santa Ana, La Convención, Cusco. Le falta S/ 28.8 M"},{"k":"La entidad con más obras paralizadas","v":"63 obras","n":"Provías Descentralizado","s":"Gobierno nacional"},{"k":"El distrito con más obras paralizadas","v":"47 obras","n":"Echarate","s":"La Convención, Cusco"},{"k":"La obra con más servicios de control","v":"102 controles","n":"Represa y canal Pancán","s":"Succha, Aija, Áncash"},{"k":"La que más presupuesto tiene este año","v":"S/ 1.4 mil M","n":"Reubicación del complejo de adiestramiento canino de la DIRANDRO","s":"Santa Rosa, Lima"},{"k":"Mayor monto pendiente sin control","v":"S/ 1.3 mil M","n":"Terminal terrestre municipal de Jesús","s":"Jesús, Huánuco. Avance 94%"},{"k":"El departamento con más dinero paralizado","v":"S/ 7.8 mil M","n":"Lima","s":"171 obras"}],"right":{"c":"Incumplimiento de contrato","n":592,"titulo":"El incumplimiento de contrato frena S/ 15.5 mil millones","monto":"S/ 15.5 mil millones","parte":"más de la mitad"},"txt":{"causas_nota":"Causa declarada por la entidad ante la Contraloría. Por número de obras, la causa más frecuente es la falta de recursos (625); por monto, el incumplimiento de contrato: son menos obras, pero mucho más grandes.","mediana_ini":"2020","diez_anios":"531","gob_titulo":"Las municipalidades tienen dos de cada tres obras, pero el Gobierno nacional tiene el 58% del dinero"}}/*fin*/;
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cm: 'saldo', tm: 'obras', hotY: 2022, active: 'causas', guess: null, th: 90, flipped: {} };
+    this.state = { cm: 'saldo', tm: 'obras', hotY: D.hotY, active: 'causas', guess: null, th: 90, flipped: {} };
   }
   componentDidMount() {
     // Marca en el submenú la sección que está en pantalla.
@@ -362,10 +364,10 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); }
   renderVals() {
-    const CAUSAS = [["Incumplimiento de contrato",592,15452.7],["Deficiencia en el expediente técnico",164,3616.0],["Discrepancias, controversias y arbitraje",185,2704.3],["Falta de recursos financieros y liquidez",625,1393.0],["Abandono de obra",104,968.7],["Disponibilidad de terreno",58,811.3],["Otros",158,604.3],["Falta de permisos, licencias y autorizaciones",48,550.1],["Conflictos sociales",74,388.4],["Incumplimiento del pago de valorizaciones",72,359.1],["Interferencias",30,333.2],["Eventos climáticos",81,293.6]];
-    const TIPOS = [["Otra infraestructura",248,6990.9,48.4],["Transporte terrestre",438,5977.6,50.2],["Saneamiento urbano y rural",444,4034.7,65.3],["Atención médica",58,2732.2,45.1],["Riego",271,1695.1,54.9],["Educación básica",149,1311.2,66.3],["Comunicaciones y telecomunicaciones",12,1191.3,16.4],["Agrario",26,744.5,74.2],["Readaptación social",3,719.6,25.8],["Transporte urbano",167,471.6,61.1]];
-    const ANIOS = [[2007,1,0.1],[2008,4,135.8],[2009,7,7.0],[2010,11,10.4],[2011,29,380.2],[2012,72,149.4],[2013,78,545.4],[2014,110,1971.4],[2015,99,171.6],[2016,120,2248.6],[2017,137,2417.0],[2018,166,3351.8],[2019,158,1762.2],[2020,176,1608.2],[2021,226,1347.2],[2022,368,1927.0],[2023,204,1902.9],[2024,151,6214.5],[2025,94,1175.4],[2026,6,6.1]];
-    const AV = [212,158,169,197,201,227,254,239,265,286];
+    const CAUSAS = D.causas;
+    const TIPOS = D.tipos;
+    const ANIOS = D.anios;
+    const AV = D.av;
     const nf = new Intl.NumberFormat('es-PE');
     const nf1 = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 1 });
     const M = (v) => v >= 1000 ? `S/ ${nf1.format(v / 1000)} mil M` : `S/ ${nf.format(Math.round(v))} M`;
@@ -378,41 +380,31 @@ class Component extends DCLogic {
     const avMax = Math.max(...AV);
     const labels = { causas: 'Causas', avance: 'Avance', tipos: 'Tipos de obra', tiempo: 'Año de inicio', quien: 'Quién ejecuta', records: 'Destacados' };
     // Obras con avance >= umbral: [umbral, obras, falta ejecutar (M)]
-    const TH = [[0,2208,27313.8],[5,2056,23723.9],[10,1996,22424.8],[15,1921,21197.2],[20,1838,18653.3],[25,1766,18311.0],[30,1669,16851.6],[35,1569,15554.5],[40,1472,14521.5],[45,1363,9167.1],[50,1271,7889.8],[55,1154,6545.9],[60,1044,6038.2],[65,919,5745.2],[70,790,5057.3],[75,669,4297.9],[80,551,3473.5],[85,417,3117.1],[90,286,2605.2],[95,158,716.6],[100,23,310.6]];
+    const TH = D.th;
     const th = TH.find((t) => t[0] === this.state.th) || TH[18];
-    const OPTS = ['Falta de recursos financieros y liquidez', 'Incumplimiento de contrato', 'Deficiencia en el expediente técnico', 'Discrepancias, controversias y arbitraje'];
-    const RIGHT = 'Incumplimiento de contrato';
+    const OPTS = D.opts;
+    const RIGHT = D.right.c;
     const g = this.state.guess;
-    const REC = [
-      { k: 'La obra con más dinero pendiente', v: 'S/ 4.8 mil M', n: 'Reubicación del complejo de adiestramiento canino de la DIRANDRO', s: 'Santa Rosa, Lima' },
-      { k: 'La obra de mayor antigüedad', v: 'Empezó en 2007', n: 'Canal de irrigación Puka Cruz', s: 'Huayllapampa, Recuay, Áncash. Avance 84.9%' },
-      { k: 'Se paralizó casi terminada', v: '99.9%', n: 'Agua potable y alcantarillado de Quillabamba', s: 'Santa Ana, La Convención, Cusco. Le falta S/ 28.8 M' },
-      { k: 'La entidad con más obras paralizadas', v: '63 obras', n: 'Provías Descentralizado', s: 'Gobierno nacional' },
-      { k: 'El distrito con más obras paralizadas', v: '47 obras', n: 'Echarate', s: 'La Convención, Cusco' },
-      { k: 'La obra con más servicios de control', v: '102 controles', n: 'Represa y canal Pancán', s: 'Succha, Aija, Áncash' },
-      { k: 'La que más presupuesto tiene este año', v: 'S/ 1.4 mil M', n: 'Reubicación del complejo de adiestramiento canino de la DIRANDRO', s: 'Santa Rosa, Lima' },
-      { k: 'Mayor monto pendiente sin control', v: 'S/ 1.3 mil M', n: 'Terminal terrestre municipal de Jesús', s: 'Jesús, Huánuco. Avance 94%' },
-      { k: 'El departamento con más dinero paralizado', v: 'S/ 7.8 mil M', n: 'Lima', s: '171 obras' },
-    ];
+    const REC = D.rec;
     const fl = this.state.flipped;
     const nFlip = REC.filter((r, i) => fl[i]).length;
     return {
-      causaTitle: g ? 'El incumplimiento de contrato frena S/ 15.5 mil millones' : '¿Cuál crees que es?',
+      causaTitle: g ? D.right.titulo : '¿Cuál crees que es?',
       opts: OPTS.map((o) => ({
         l: o,
         cls: !g ? 'opt' : o === RIGHT ? 'opt ok' : o === g ? 'opt bad' : 'opt dim',
         pick: () => { if (!this.state.guess) this.setState({ guess: o, cm: 'saldo' }); },
       })),
       quizMsg: !g ? 'Elige una opción para ver la respuesta.' : g === RIGHT
-        ? '¡Exacto! Son 592 obras y S/ 15.5 mil millones: más de la mitad de todo lo que falta ejecutar.'
-        : `No: "${g.toLowerCase()}" es importante, pero el incumplimiento de contrato frena S/ 15.5 mil millones.`,
+        ? `¡Exacto! Son ${nf.format(D.right.n)} obras y ${D.right.monto}: ${D.right.parte} de todo lo que falta ejecutar.`
+        : `No: "${g.toLowerCase()}" es importante, pero ${D.right.titulo.charAt(0).toLowerCase()}${D.right.titulo.slice(1)}.`,
       veilCls: g ? 'veil' : 'veil off',
       th: this.state.th,
       onTh: (e) => this.setState({ th: Number(e.target.value) }),
       thTxt: `${th[0]}%`,
       thN: nf.format(th[1]),
       thS: M(th[2]),
-      thLine: `Son el ${nf1.format((th[1] / 2262) * 100)}% de las obras paralizadas y concentran el ${nf1.format((th[2] / 27548) * 100)}% del dinero que falta.`,
+      thLine: `Son el ${nf1.format((th[1] / D.total.obras) * 100)}% de las obras paralizadas y concentran el ${nf1.format((th[2] / D.total.saldo) * 100)}% del dinero que falta.`,
       flipCount: `${nFlip} de ${REC.length}`,
       flipAllLabel: nFlip === REC.length ? 'Voltear todas de nuevo' : 'Voltear todas',
       flipAll: () => {
@@ -432,13 +424,9 @@ class Component extends DCLogic {
         cls: y[0] === hot[0] ? 'col hot' : 'col', aria: `${y[0]}: ${y[1]} obras, ${M(y[2])}`,
         enter: () => this.setState({ hotY: y[0] }),
       })),
-      yLeave: () => this.setState({ hotY: 2022 }),
+      yLeave: () => this.setState({ hotY: D.hotY }),
       yHot: { y: hot[0], o: `${nf.format(hot[1])} ${hot[1] === 1 ? 'obra empezó' : 'obras empezaron'} ese año`, s: `${M(hot[2])} siguen pendientes` },
-      gob: [
-        { n: 'Municipalidades', o: 68.2, ol: '68.2%', s: 25, sl: '25%' },
-        { n: 'Gobiernos regionales', o: 14.3, ol: '14.3%', s: 17.3, sl: '17.3%' },
-        { n: 'Gobierno nacional', o: 17.5, ol: '17.5%', s: 57.7, sl: '57.7%' },
-      ],
+      gob: D.gob,
       records: REC.map((r, i) => ({
         ...r, i: String(i + 1).padStart(2, '0'),
         cls: fl[i] ? 'flip on' : 'flip', pressed: String(Boolean(fl[i])),
