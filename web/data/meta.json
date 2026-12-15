@@ -1,11 +1,11 @@
 {
-  "corte": "2026-06",
+  "corte": "2026-09",
   "fuente": "Contraloría General de la República - Informe de obras paralizadas en el territorio nacional",
-  "publicacion": null,
-  "url": null,
-  "archivo": "anexo01_2026-06.xlsx",
-  "sha256": "aee166f5f864722222b67f4e36926c05308efaecba1db81f3652d926e1d30b35",
-  "hoja": "Data",
+  "publicacion": "Informe de Obras Paralizadas en el Territorio Nacional a setiembre de 2026",
+  "url": "https://www.gob.pe/institucion/contraloria/informes-publicaciones/8855208-informe-de-obras-paralizadas-en-el-territorio-nacional-a-setiembre-de-2026",
+  "archivo": "8855208-anexo-n-01-base-de-datos-con-la-lista-de-obras-publicas-paralizadas-en-el-territorio-nacional.XLSX",
+  "sha256": "bd4a577b58bac13aa127572c4460af87c40e4c8ba321a7448cca1b4fb3144291",
+  "hoja": "Hoja1",
   "fila_cabecera": 0,
   "columnas": {
     "CODIGO INFOBRAS": "codigo_infobras",
@@ -29,7 +29,7 @@
     "AVANCE FÍSICO": "avance_fisico",
     "NIVEL DE GOBIERNO": "nivel_gobierno",
     "SECTOR": "sector",
-    "CAUSAL PARALIZACION": "causal_paralizacion",
+    "CAUSAL DE PARALIZACIÓN": "causal_paralizacion",
     "ESTA EN EL INVENTARIO OBRAS PARALIZADAS MEF": "en_inventario_mef",
     "CUENTA CON INFORME DE ESTADO SITUACIONAL": "tiene_informe_situacional",
     "URL INFORME": "url_informe_situacional",
@@ -49,10 +49,10 @@
     "FECHA INFORME SITUACIONAL",
     "FECHA RESOLUCION DE LISTA PRIORIZADA"
   ],
-  "filas": 2262,
+  "filas": 2238,
   "control": {
-    "archivo": "anexo02_2026-06.xlsx",
-    "sha256": "af5719eac3de995233c1595ce59a7bca249586b2ee8163f46a8e77452c74f019",
+    "archivo": "8855208-anexo-n-02-base-de-datos-con-el-listado-de-servicios-de-control-efectuados-a-obras-paralizadas.XLSX",
+    "sha256": "2582f0ba0101aa14da0e2419fbb02f7617a68bdce41e864cc7ce4e9690022c12",
     "hoja": "Hoja1",
     "fila_cabecera": 0,
     "columnas": {
@@ -63,7 +63,6 @@
       "TIPO_CONTROL": "tipo_control",
       "TIPO_ACCION": "tipo_accion",
       "ENTIDAD AUDITADA": "entidad_auditada",
-      "AÑO EMISION": "anio_emision",
       "TIPO ORGANO": "tipo_organo",
       "ORGANO AUDITOR": "organo_auditor",
       "NOMBRE SERVICIO CONTROL": "servicio",
@@ -71,68 +70,69 @@
       "NIVEL GOBIERNO": "nivel_gobierno",
       "NUMERO INFORME": "numero_informe",
       "TITULO INFORME": "titulo_informe",
+      "AÑO EMISION DE INFORME": "anio_emision",
       "URL SPIC INFORME": "url_informe",
       "URL SPIC RESUMEN": "url_resumen"
     },
     "columnas_no_mapeadas": [
-      "N°",
       "CODIGO SNIP",
-      "COD ENTIDAD AUDITADA"
+      "COD ENTIDAD AUDITADA",
+      "AÑO FIN EJEC"
     ],
-    "filas": 4386
+    "filas": 3975
   },
   "es_muestra": false,
-  "procesado": "2026-10-14T23:00:54+00:00",
+  "procesado": "2026-12-15T02:09:36+00:00",
   "dbt": {
     "modelos": [
       {
-        "nombre": "stg_obras",
-        "estado": "success",
-        "segundos": 0.27
-      },
-      {
         "nombre": "stg_control",
         "estado": "success",
-        "segundos": 0.31
+        "segundos": 0.13
+      },
+      {
+        "nombre": "stg_obras",
+        "estado": "success",
+        "segundos": 0.13
       },
       {
         "nombre": "int_obras_geo",
         "estado": "success",
-        "segundos": 0.05
+        "segundos": 0.02
       },
       {
         "nombre": "fct_obras",
         "estado": "success",
-        "segundos": 0.18
+        "segundos": 0.08
       },
       {
         "nombre": "agg_entidad",
         "estado": "success",
-        "segundos": 0.09
+        "segundos": 0.04
       },
       {
         "nombre": "agg_zona",
         "estado": "success",
-        "segundos": 0.12
+        "segundos": 0.05
       },
       {
         "nombre": "fct_control",
         "estado": "success",
-        "segundos": 0.14
+        "segundos": 0.07
       },
       {
         "nombre": "agg_resumen",
         "estado": "success",
-        "segundos": 0.04
+        "segundos": 0.02
       }
     ],
     "seeds": 2,
     "tests": {
-      "pass": 22,
-      "warn": 0,
+      "pass": 21,
+      "warn": 1,
       "error": 0,
       "fail": 0
     },
-    "segundos": 1.47
+    "segundos": 0.73
   }
 }

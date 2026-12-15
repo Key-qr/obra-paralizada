@@ -111,7 +111,7 @@ header nav.sub a{flex:0 0 auto}
     </a>
     <nav class="view-tabs" aria-label="Bases de datos">
       <a href="index.html">Obras paralizadas</a>
-      <a href="control.html">Servicios de control <b data-n="servicios">4,386</b></a>
+      <a href="control.html">Servicios de control <b data-n="servicios">3,975</b></a>
     </nav>
     <nav class="sec-nav" aria-label="Páginas">
       <a href="simulador.html">Simulador</a>
@@ -190,7 +190,7 @@ header nav.sub a{flex:0 0 auto}
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">JSON estático y no una API</h3><p style="margin: 0; color: #c9d6e6">El dato cambia cada tres meses. Generar JSON en el pipeline y servirlo desde un CDN cuesta menos, es más rápido y no hay nada que mantener en producción.</p></div>
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Un parser que no asume columnas</h3><p style="margin: 0; color: #c9d6e6">El Excel cambia entre informes. Busca la fila de cabecera y reconoce cada columna por su nombre; si trae dos costos, toma el actualizado de Invierte.pe.</p></div>
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Tests antes de publicar</h3><p style="margin: 0; color: #c9d6e6">Avance entre 0 y 100, saldo menor que el costo, totales que cuadran y cada control ligado a una obra. Si algo falla, no se publica.</p></div>
-    <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Año de inicio, no fecha de paralización</h3><p style="margin: 0; color: #c9d6e6">La base de <span data-n="corte_base">junio de 2026</span> no trae cuándo se paralizó cada obra. Se usa el año en que empezó y se dice así, en vez de inventar cuánto tiempo lleva paralizada.</p></div>
+    <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Año de inicio, no fecha de paralización</h3><p style="margin: 0; color: #c9d6e6">La base de <span data-n="corte_base">setiembre de 2026</span> no trae cuándo se paralizó cada obra. Se usa el año en que empezó y se dice así, en vez de inventar cuánto tiempo lleva paralizada.</p></div>
     <div class="dec rv"><h3 style="margin: 0 0 8px; font: 700 24px 'Barlow Condensed', sans-serif; color: #e9a21a">Cada lunes, solo</h3><p style="margin: 0; color: #c9d6e6">GitHub Actions revisa gob.pe. Si el archivo cambió (otro SHA-256), corre todo el pipeline, commitea los JSON y GitHub Pages publica.</p></div>
   </div>
   <p class="rv" style="margin: 48px 0 0; color: #9fb5cc">Código en <a href="https://github.com/Key-qr/obra-paralizada">github.com/Key-qr/obra-paralizada</a> · Licencia MIT</p>
@@ -199,7 +199,7 @@ header nav.sub a{flex:0 0 auto}
 </template>
 <script type="text/x-dc" id="logica">
 // Datos generados por scripts/paginas (make export): no editar a mano.
-const D = /*datos*/{"corte":"2026-06","fecha":"2026-06-30","a1":"anexo01_2026-06.xlsx","a2":"anexo02_2026-06.xlsx","sha":"aee166f5f8647222","hoja":"Data","fila":1,"pim":"PIM 2026","obras":"2,262","servicios":"4,386","geo":"2,192","kbObras":"1,310","kbControl":"1,773","seg":["0.27","0.31","0.05","0.18","0.14","0.04"],"tests":"PASS=22 WARN=0 ERROR=0","txt":{"corte_base":"junio de 2026"}}/*fin*/;
+const D = /*datos*/{"corte":"2026-09","fecha":"2026-09-30","a1":"8855208-anexo-n-01-base-de-datos-con-la-lista-de-obras-publicas-paralizadas-en-el-territorio-nacional.XLSX","a2":"8855208-anexo-n-02-base-de-datos-con-el-listado-de-servicios-de-control-efectuados-a-obras-paralizadas.XLSX","sha":"bd4a577b58bac13a","hoja":"Hoja1","fila":1,"pim":"PIM 2026","obras":"2,238","servicios":"3,975","geo":"2,180","kbObras":"1,293","kbControl":"2,188","seg":["0.13","0.13","0.02","0.08","0.07","0.02"],"tests":"PASS=21 WARN=1 ERROR=0","txt":{"corte_base":"setiembre de 2026"}}/*fin*/;
 class Component extends DCLogic {
   constructor(props) {
     super(props);
