@@ -93,6 +93,10 @@ def obras(out: str, rows: int, rng: random.Random) -> list[dict]:
         if dep == "CALLAO" and rng.random() < 0.5:
             dep = "PROVINCIA CONSTITUCIONAL DEL CALLAO"  # variante para testear normalización
         codigo = 100000 + n
+        # La base real de setiembre 2026 trae dos obras con un código Infobras repetido;
+        # aquí también, para que el pipeline siga pasando si vuelve a ocurrir.
+        if n in (40, 41):
+            codigo -= 20
         titulo = f"[EJEMPLO] {nombre} - obra sintética {n:04d}"
         ws.append([
             n, codigo, 2000000 + rng.randint(0, 999999), titulo.upper(), None, titulo.upper(),
