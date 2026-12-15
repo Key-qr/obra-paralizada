@@ -82,18 +82,18 @@
     "filas": 3975
   },
   "es_muestra": false,
-  "procesado": "2026-12-15T02:09:36+00:00",
+  "procesado": "2026-12-15T02:12:42+00:00",
   "dbt": {
     "modelos": [
       {
         "nombre": "stg_control",
         "estado": "success",
-        "segundos": 0.13
+        "segundos": 0.09
       },
       {
         "nombre": "stg_obras",
         "estado": "success",
-        "segundos": 0.13
+        "segundos": 0.09
       },
       {
         "nombre": "int_obras_geo",
@@ -103,36 +103,36 @@
       {
         "nombre": "fct_obras",
         "estado": "success",
-        "segundos": 0.08
+        "segundos": 0.07
       },
       {
         "nombre": "agg_entidad",
         "estado": "success",
-        "segundos": 0.04
+        "segundos": 0.03
       },
       {
         "nombre": "agg_zona",
         "estado": "success",
-        "segundos": 0.05
+        "segundos": 0.03
       },
       {
         "nombre": "fct_control",
         "estado": "success",
-        "segundos": 0.07
+        "segundos": 0.06
       },
       {
         "nombre": "agg_resumen",
         "estado": "success",
-        "segundos": 0.02
+        "segundos": 0.01
       }
     ],
     "seeds": 2,
     "tests": {
-      "pass": 21,
+      "pass": 22,
       "warn": 1,
       "error": 0,
       "fail": 0
     },
-    "segundos": 0.73
+    "segundos": 0.61
   }
 }
