@@ -29,7 +29,9 @@ select
         when {{ norm('modalidad_ejecucion') }} = 'contrata' then 'Por contrata'
         else coalesce({{ sentence('modalidad_ejecucion') }}, 'Sin dato')
     end                                                    as modalidad_ejecucion,
-    coalesce({{ sentence('causal_paralizacion') }}, 'Sin dato') as causal_paralizacion,
+    -- Entre informes la Contraloría a veces cambia el nombre de una causa (setiembre 2026:
+    -- "Deficiencias en el expediente técnico"). Se deja un solo nombre para comparar entre cortes.
+    coalesce(regexp_replace({{ sentence('causal_paralizacion') }}, '^Deficiencias en el expediente', 'Deficiencia en el expediente'), 'Sin dato') as causal_paralizacion,
     {{ sentence('evento_asociado') }}                      as evento,
     {{ sentence('tipo_obra_1') }}                          as tipo_obra_1,
     {{ sentence('tipo_obra_2') }}                          as tipo_obra_2,

@@ -17,6 +17,10 @@ on:
       corte:
         description: "Fecha de corte AAAA-MM (obligatoria si pasas url)"
         required: false
+      forzar:
+        description: "Volver a procesar aunque el Excel no haya cambiado (por ejemplo, después de corregir un modelo)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -63,7 +67,7 @@ jobs:
           nuevo=$(python -c "import json;print(json.load(open('data/staging/meta.json'))['sha256'])")
           actual=$(python -c "import json;print(json.load(open('web/data/meta.json')).get('sha256',''))" 2>/dev/null || echo "")
           echo "nuevo=$nuevo actual=$actual"
-          if [ "$nuevo" = "$actual" ]; then echo "cambio=no" >> "$GITHUB_OUTPUT"; else echo "cambio=si" >> "$GITHUB_OUTPUT"; fi
+          if [ "$nuevo" = "$actual" ] && [ "${{ inputs.forzar }}" != "true" ]; then echo "cambio=no" >> "$GITHUB_OUTPUT"; else echo "cambio=si" >> "$GITHUB_OUTPUT"; fi
 
       - name: Transformar y validar con dbt
         if: steps.diff.outputs.cambio == 'si'

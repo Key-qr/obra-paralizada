@@ -30,6 +30,14 @@ models:
           - unique:
               config:
                 severity: warn
+      - name: causal_paralizacion
+        description: Si aparece una causa que no está en la lista, la página la cuenta pero hay que revisar sus nombres cortos.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Abandono de obra', 'Conflictos sociales', 'Deficiencia en el expediente técnico', 'Desabastecimiento sostenido de materiales', 'Discrepancias, controversias y arbitraje', 'Disponibilidad de terreno', 'Eventos climáticos', 'Falta de permisos, licencias y autorizaciones', 'Falta de personal clave', 'Falta de recursos financieros y liquidez', 'Incumplimiento de contrato', 'Incumplimiento del pago de valorizaciones u otros', 'Interferencias', 'Otras situaciones imprevisibles posteriores al perfeccionamiento del contrato', 'Otros', 'Sin dato']
+              config:
+                severity: warn
       - name: avance_fisico
         data_tests:
           - between:

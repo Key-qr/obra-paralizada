@@ -80,7 +80,26 @@
     "513204": "Educación superior universitaria en una facultad",
     "154121": "Instalación de banda ancha para la conectividad integral de la región",
     "106689": "Rehabilitación del puente Uña de Gato y accesos",
-    "46816": "Alcantarillado de la localidad de Bocapán"
+    "46816": "Alcantarillado de la localidad de Bocapán",
+    "112058": "Reparación definitiva de la bocatoma Huachipa (lotes 1, 2 y 3) y ramal norte",
+    "44422": "Presa Tronera Sur y túnel trasandino del proyecto Alto Piura",
+    "142866": "Carretera Huánuco - La Unión - Huallanca, tramo III",
+    "510001": "Protección contra inundaciones en ambas márgenes del río Chicama, tramo 04",
+    "538188": "Hospital de Apoyo Celendín",
+    "130613": "Ampliación de redes de distribución eléctrica en cinco provincias de Cajamarca",
+    "147398": "Carretera Santa María - Santa Teresa - Hidroeléctrica Machu Picchu: túnel y accesos",
+    "88251": "Agua potable y alcantarillado de los barrios urbanos de Challhuahuacho, II etapa",
+    "82631": "Defensa ribereña y encauzamiento de los ríos Ilabaya y Locumba, tramo III",
+    "512564": "Carretera Paratushiali - Capiro - Río Venado - Boca Cheni (Satipo)",
+    "84090": "Sistema de riego laguna Ustunaccocha - Ccasayccay",
+    "511463": "Galería filtrante de Minaqueros de Chincha",
+    "128739": "Camino vecinal Flor de Acre - Pacahuara - Nueva Alianza",
+    "152282": "Planta de tratamiento de residuos sólidos del Hospital Víctor Alfredo Lazo Peralta (EsSalud)",
+    "78787": "Red vial departamental Lloque - San Cristóbal de Torata - Huarina",
+    "549063": "Ampliación de la videovigilancia de seguridad ciudadana del Callao",
+    "542878": "Seguridad ciudadana en el distrito de Raimondi",
+    "130769": "Agua potable y alcantarillado de Alexander Von Humboldt",
+    "77447": "Rehabilitación del agua potable y alcantarillado del casco urbano de La Unión"
   },
   "entidades": {
     "PROVIAS DESCENTRALIZADO": "Provías Descentralizado",
@@ -110,7 +129,9 @@
     "Villa el Salvador": "Villa El Salvador",
     "Alto Laran": "Alto Larán",
     "San Jeronimo": "San Jerónimo",
-    "Jesus Nazareno": "Jesús Nazareno"
+    "Jesus Nazareno": "Jesús Nazareno",
+    "Huanuco": "Huánuco",
+    "La Union": "La Unión"
   },
   "obras_corto": {
     "514406": "Reubicación de instalaciones del complejo canino de la DIRANDRO",
@@ -172,6 +193,15 @@
     "106971": "Establecimiento de salud de Ayabaca",
     "85118": "Agua y alcantarillado de Huamachuco",
     "501050": "Centro asistencial de Calca",
-    "81923": "Carretera variante de Uchumayo"
+    "81923": "Carretera variante de Uchumayo",
+    "44422": "Presa Tronera Sur y túnel trasandino (Alto Piura)",
+    "112058": "Bocatoma Huachipa: reparación definitiva",
+    "510001": "Protección contra inundaciones del río Chicama, tramo 04",
+    "142866": "Carretera Huánuco - La Unión - Huallanca, tramo III",
+    "61315": "Agua y alcantarillado de Villa El Salvador (sectores 318 y 323)",
+    "509993": "Protección de las riberas del río Huaura",
+    "512564": "Carretera Paratushiali - Boca Cheni (Satipo)",
+    "130613": "Redes eléctricas en cinco provincias de Cajamarca",
+    "69226": "Agua y saneamiento de comunidades de Nieva"
   }
 }
