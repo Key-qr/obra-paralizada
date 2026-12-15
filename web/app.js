@@ -30,6 +30,7 @@ let CONTROL = [];
 let OBRA_POR_ID = new Map();
 let GEO = {};          // nivel -> FeatureCollection
 let ZONES = {};        // nivel -> Map(ubigeo -> {nombre, padre, bbox})
+let PUNTOS = [];       // [lon, lat] de cada obra para la portada (data/puntos.json)
 let map;
 let breaks = [];
 
@@ -79,43 +80,113 @@ async function getJSON(url) {
   return r.json();
 }
 
+// La carga va en dos fases. La portada (historia de puntos y cinta) solo necesita las obras, el
+// contorno de los departamentos y la posición de cada punto: con eso se muestra en un celular sin
+// esperar al resto. El mapa interactivo (MapLibre, provincias, distritos) y los servicios de control
+// se bajan y se preparan recién cuando alguien abre esa parte (ver iniciarResto).
 async function load() {
-  const [obras, resumen, meta, control, ...topos] = await Promise.all([
+  const [obras, resumen, meta, depto, puntos] = await Promise.all([
     getJSON("data/obras.json"),
     getJSON("data/resumen.json"),
     getJSON("data/meta.json"),
-    // La base de servicios de control es opcional.
-    getJSON("data/control.json").catch(() => ({ cols: [], rows: [] })),
-    ...Object.values(NIVELES).map((n) => getJSON(n.geo)),
+    getJSON(NIVELES.departamento.geo),
+    getJSON("data/puntos.json"),
   ]);
   OBRAS = obras.rows.map((r) => Object.fromEntries(obras.cols.map((c, i) => [c, r[i]])));
   // Tipo de obra: el de la Contraloría (nivel 2) si viene; si no, por palabras del nombre.
   OBRAS.forEach((o, i) => { o._i = i; o.tipo = o.tipo2 || tipoDe(o.nombre); o.nctrl = o.nctrl || 0; });
   OBRA_POR_ID = new Map(OBRAS.map((o) => [String(o.id), o]));
-  CONTROL = control.rows.map((r) => Object.fromEntries(control.cols.map((c, i) => [c, r[i]])));
-
-  Object.keys(NIVELES).forEach((nivel, i) => {
-    const topo = topos[i];
-    const fc = topojson.feature(topo, topo.objects[Object.keys(topo.objects)[0]]);
-    // El índice de zonas incluye todo; el mapa solo lo que tiene polígono.
-    // (8 distritos vienen sin geometría en la fuente del INEI, p. ej. Santa Anita.)
-    ZONES[nivel] = new Map(
-      fc.features.map((f) => [f.properties.ubigeo, {
-        nombre: titulo(f.properties.nombre),
-        padre: [f.properties.provincia, f.properties.departamento].filter(Boolean).map(titulo).join(", "),
-        bbox: f.geometry ? bbox(f.geometry) : null,
-        sinPoligono: !f.geometry,
-      }])
-    );
-    fc.features = fc.features.filter((f) => f.geometry);
-    GEO[nivel] = fc;
-  });
+  PUNTOS = puntos.pos;
+  usarNivel("departamento", depto);
   // Nombres con tildes desde los datos (el mapa del INEI viene sin tildes).
   OBRAS.forEach((o) => {
     const z = ZONES.departamento.get(o.u_dep);
     if (z && o.dep) z.nombre = o.dep;
   });
   return { resumen, meta };
+}
+
+function usarNivel(nivel, topo) {
+  const fc = topojson.feature(topo, topo.objects[Object.keys(topo.objects)[0]]);
+  // El índice de zonas incluye todo; el mapa solo lo que tiene polígono.
+  // (8 distritos vienen sin geometría en la fuente del INEI, p. ej. Santa Anita.)
+  ZONES[nivel] = new Map(
+    fc.features.map((f) => [f.properties.ubigeo, {
+      nombre: titulo(f.properties.nombre),
+      padre: [f.properties.provincia, f.properties.departamento].filter(Boolean).map(titulo).join(", "),
+      bbox: f.geometry ? bbox(f.geometry) : null,
+      sinPoligono: !f.geometry,
+    }])
+  );
+  fc.features = fc.features.filter((f) => f.geometry);
+  GEO[nivel] = fc;
+}
+
+// Archivos de la segunda fase. Precargar solo los baja al caché (sin ejecutarlos ni leerlos), para
+// cuando el usuario llega al final de la portada; iniciarResto los usa y arma todo lo demás.
+const RESTO_JS = ["vendor/maplibre-gl.js"];
+const RESTO_CSS = "vendor/maplibre-gl.css";
+const RESTO_DATA = ["data/control.json", NIVELES.provincia.geo, NIVELES.distrito.geo];
+let precargado = false;
+function precargar() {
+  if (precargado) return;
+  precargado = true;
+  for (const href of [...RESTO_JS, RESTO_CSS, ...RESTO_DATA]) {
+    const l = document.createElement("link");
+    l.rel = "prefetch"; l.href = href;
+    document.head.append(l);
+  }
+}
+function cargarScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error(`No se pudo cargar ${src}`));
+    document.head.append(s);
+  });
+}
+
+let RESTO = null, RESUMEN = null;
+function iniciarResto() {
+  if (RESTO) return RESTO;
+  RESTO = (async () => {
+    // Antes de styles.css, para que los ajustes propios sobre los controles del mapa sigan ganando.
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = RESTO_CSS;
+    document.head.insertBefore(css, document.querySelector('link[href^="styles.css"]'));
+    const [control, prov, dist] = await Promise.all([
+      getJSON("data/control.json").catch(() => ({ cols: [], rows: [] })),  // la base de control es opcional
+      getJSON(NIVELES.provincia.geo),
+      getJSON(NIVELES.distrito.geo),
+      ...RESTO_JS.map(cargarScript),
+    ]);
+    CONTROL = control.rows.map((r) => Object.fromEntries(control.cols.map((c, i) => [c, r[i]])));
+    usarNivel("provincia", prov);
+    usarNivel("distrito", dist);
+    await initMap();
+    initControls();
+    render();
+    selectFromHash();
+    initSideNav();
+    buildInMap();
+    decodeOnView("h2.decode");
+    revealOnView(".bars, .obra-list.compact, .zone-stats, .timeline, .gob, .rec-grid, .tipo-grid, .mod-table");
+    bindTipos(H);
+    renderRecords(OBRAS, H);
+    initCompare(OBRAS, H);
+    document.querySelector(".tl-switch").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tl]");
+      if (!b) return;
+      state.tlMetric = b.dataset.tl;
+      document.querySelectorAll(".tl-switch [data-tl]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderTimeline(inSelection(filtered()), H);
+    });
+    initPipeline(META, RESUMEN);
+  })().catch((err) => {
+    console.error(err);
+    document.getElementById("map-status").textContent = `No se pudo cargar el mapa: ${err.message}. Recarga la página.`;
+    throw err;
+  });
+  return RESTO;
 }
 
 const MENORES = new Set(["de", "del", "la", "las", "los", "y", "el"]);
@@ -573,19 +644,31 @@ function openObra(i) {
 function initSearch() {
   const input = document.getElementById("q");
   const list = document.getElementById("q-list");
-  const counts = { departamento: aggregate(OBRAS, "departamento"), provincia: aggregate(OBRAS, "provincia"), distrito: aggregate(OBRAS, "distrito") };
-  const index = [];
-  for (const nivel of Object.keys(NIVELES)) {
-    for (const [ubigeo, z] of ZONES[nivel]) {
-      index.push({ nivel, ubigeo, nombre: z.nombre, padre: z.padre, n: norm(z.nombre), obras: counts[nivel].get(ubigeo)?.obras || 0 });
+  let index = null;
+  async function indice() {
+    if (index) return index;
+    await iniciarResto();
+    const counts = { departamento: aggregate(OBRAS, "departamento"), provincia: aggregate(OBRAS, "provincia"), distrito: aggregate(OBRAS, "distrito") };
+    index = [];
+    for (const nivel of Object.keys(NIVELES)) {
+      for (const [ubigeo, z] of ZONES[nivel]) {
+        index.push({ nivel, ubigeo, nombre: z.nombre, padre: z.padre, n: norm(z.nombre), obras: counts[nivel].get(ubigeo)?.obras || 0 });
+      }
     }
+    return index;
   }
   const rank = { departamento: 0, provincia: 1, distrito: 2 };
   let results = [], active = -1;
 
-  function show() {
+  async function show() {
     const q = norm(input.value);
     if (q.length < 2) { close(); return; }
+    if (!index) {
+      list.innerHTML = `<li class="empty">Cargando los lugares…</li>`;
+      list.hidden = false;
+      await indice();
+      if (norm(input.value) !== q) return;
+    }
     results = index
       .filter((r) => r.n.includes(q))
       .sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || (rank[a.nivel] - rank[b.nivel]) || a.n.localeCompare(b.n))
@@ -618,6 +701,8 @@ function initSearch() {
   }
 
   input.addEventListener("input", show);
+  // Al tocar el buscador ya se empieza a bajar lo necesario.
+  input.addEventListener("focus", () => { indice(); }, { once: true });
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
@@ -663,22 +748,7 @@ function initControls() {
     const b = e.target.closest(".obra-list button[data-i]");
     if (b) openObra(Number(b.dataset.i));
   });
-  document.getElementById("obra-dialog").addEventListener("click", (e) => {
-    if (e.target.id === "obra-dialog") e.target.close();
-    if (e.target.id === "d-ver-ctrl") verControles(OBRAS[dialogObra].id);
-  });
   initHovers();
-  document.getElementById("btn-azar").addEventListener("click", obraAlAzar);
-  document.getElementById("d-otra").addEventListener("click", obraAlAzar);
-  document.getElementById("d-ver").addEventListener("click", () => {
-    const o = OBRAS[dialogObra];
-    document.getElementById("obra-dialog").close();
-    if (VIEW === "control") showView("obras", { keepScroll: false });
-    const nivel = o.u_dist && ZONES.distrito.get(o.u_dist)?.bbox ? "distrito" : o.u_prov ? "provincia" : "departamento";
-    const id = nivel === "distrito" ? o.u_dist : nivel === "provincia" ? o.u_prov : o.u_dep;
-    document.getElementById("mapa").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    select(nivel, id);
-  });
   initZoneActions();
   init3D();
 }
@@ -919,9 +989,9 @@ function renderHero(resumen, meta) {
   set("costo", soles(resumen.costo_actualizado));
   set("saldo", soles(resumen.saldo_por_ejecutar));
   set("mitad", nf.format(resumen.obras_mitad_o_mas));
-  if (CONTROL.length) {
-    set("servicios", nf.format(CONTROL.length));
-    set("obras_ctrl", nf.format(new Set(CONTROL.map((c) => c.id)).size));
+  if (resumen.servicios_control) {
+    set("servicios", nf.format(resumen.servicios_control));
+    set("obras_ctrl", nf.format(resumen.obras_con_control));
   } else document.querySelectorAll(".needs-control").forEach((el) => (el.hidden = true));
   if (meta.corte) {
     const [y, m] = meta.corte.split("-").map(Number);
@@ -944,7 +1014,8 @@ function initStory() {
   DOTS = createDots({
     canvas: document.getElementById("dots"),
     obras: OBRAS,
-    geo: GEO,
+    deps: GEO.departamento,
+    pos: PUNTOS,
     fmtSoles: solesCorto,
     colors: {
       land: cssVar("--concreto-2"), border: "#f4f5f3", dot: cssVar("--cartel"), casi: cssVar("--ambar"),
@@ -1028,6 +1099,26 @@ function obraTip(o, x, y) {
   tip.style.top = `${Math.min(y + 16, innerHeight - tip.offsetHeight - 8)}px`;
 }
 
+// La ficha se puede abrir desde la portada, antes de que exista el mapa.
+function initFicha() {
+  document.getElementById("obra-dialog").addEventListener("click", (e) => {
+    if (e.target.id === "obra-dialog") e.target.close();
+    if (e.target.id === "d-ver-ctrl") verControles(OBRAS[dialogObra].id);
+  });
+  document.getElementById("btn-azar").addEventListener("click", obraAlAzar);
+  document.getElementById("d-otra").addEventListener("click", obraAlAzar);
+  document.getElementById("d-ver").addEventListener("click", async () => {
+    const o = OBRAS[dialogObra];
+    document.getElementById("obra-dialog").close();
+    if (VIEW === "control") showView("obras", { keepScroll: false });
+    document.getElementById("mapa").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    await iniciarResto();
+    const nivel = o.u_dist && ZONES.distrito.get(o.u_dist)?.bbox ? "distrito" : o.u_prov ? "provincia" : "departamento";
+    const id = nivel === "distrito" ? o.u_dist : nivel === "provincia" ? o.u_prov : o.u_dep;
+    select(nivel, id);
+  });
+}
+
 // ---------- obra al azar ----------
 function obraAlAzar() {
   const conDinero = OBRAS.filter((o) => (o.saldo || 0) > 0);
@@ -1050,8 +1141,18 @@ function initTicker() {
   if (reduced) { document.getElementById("ticker").style.overflowX = "auto"; return; }
 
   const anim = track.animate([{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }], { duration: top.length * 3200, iterations: Infinity });
+  // La cinta solo se pone a correr cuando está a la vista: así no consume nada mientras se lee la portada.
+  anim.pause();
+  let paused = false;
+  new IntersectionObserver((es) => {
+    const visible = es.some((e) => e.isIntersecting);
+    if (visible && anim.playState !== "running" && !paused) anim.play();
+    else if (!visible) anim.pause();
+  }).observe(document.getElementById("ticker"));
+  // En celular la cinta va a su ritmo: cambiar la velocidad en cada cuadro de scroll lo traba.
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   // El scroll la acelera; al soltar vuelve a su ritmo. Con el cursor encima se detiene.
-  let lastY = scrollY, boost = 0, paused = false, raf = 0;
+  let lastY = scrollY, boost = 0, raf = 0;
   const loop = () => {
     boost *= 0.92;
     if (!paused) anim.playbackRate = 1 + boost;
@@ -1236,7 +1337,10 @@ function showView(view, { keepScroll = true } = {}) {
   document.title = view === "control" ? "Servicios de control · Obra Paralizada" : "Obra Paralizada · obras públicas paralizadas en el Perú";
 }
 
-function route() {
+// Un ancla de la portada (#top) o de la ventana de ayuda no necesita el mapa.
+const SIN_RESTO = new Set(["", "#", "#top", "#faq", "#entidades"]);
+async function route() {
+  if (!SIN_RESTO.has(location.hash)) await iniciarResto();
   const m = location.hash.match(/^#control(?:=(\w+))?$/);
   if (m) {
     showView("control");
@@ -1262,31 +1366,27 @@ function verControles(id) {
     readingProgress(document.getElementById("progress-bar"));
     const { resumen, meta } = await load();
     META = meta;
+    RESUMEN = resumen;
     renderHero(resumen, meta);
-    addEventListener("hashchange", route);
-    route();
     initStory();
     initTicker();
-    await initMap();
-    initControls();
+    initFicha();
     initSearch();
-    render();
-    selectFromHash();
-    initSideNav();
-    buildInMap();
-    decodeOnView("h2.decode");
-    revealOnView(".bars, .obra-list.compact, .zone-stats, .timeline, .gob, .rec-grid, .tipo-grid, .mod-table");
-    bindTipos(H);
-    renderRecords(OBRAS, H);
-    initCompare(OBRAS, H);
-    document.querySelector(".tl-switch").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-tl]");
-      if (!b) return;
-      state.tlMetric = b.dataset.tl;
-      document.querySelectorAll(".tl-switch [data-tl]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      renderTimeline(inSelection(filtered()), H);
-    });
-    initPipeline(meta, resumen);
+    addEventListener("hashchange", route);
+    route();
+    // Lo que está detrás del menú se prepara al abrirlo (el script de la página agrega la clase
+    // "completo" al body). En computadora se adelanta cuando la página queda quieta; en celular
+    // solo se baja al caché cuando el usuario se acerca al final de la portada.
+    if (document.body.classList.contains("completo")) iniciarResto();
+    else new MutationObserver((_, obs) => {
+      if (document.body.classList.contains("completo")) { obs.disconnect(); iniciarResto(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    const fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (fino) (window.requestIdleCallback || setTimeout)(() => iniciarResto(), { timeout: 4000 });
+    const cinta = document.getElementById("ticker");
+    if (cinta) new IntersectionObserver((es, obs) => {
+      if (es.some((e) => e.isIntersecting)) { obs.disconnect(); precargar(); }
+    }, { rootMargin: "0px 0px 600px 0px" }).observe(cinta);
   } catch (err) {
     console.error(err);
     document.getElementById("map-status").textContent = `No se pudieron cargar los datos: ${err.message}. Recarga la página.`;

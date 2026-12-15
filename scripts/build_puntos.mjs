@@ -82,3 +82,29 @@ for (const x of obras.sort((a, b) => (b.saldo || 0) - (a.saldo || 0))) {
 writeFileSync(join(ROOT, 'web/data/obras_por_depto.json'), JSON.stringify(out));
 const total = Object.values(out).reduce((s, l) => s + l.length, 0);
 console.log(`obras_por_depto.json: ${total} obras en ${Object.keys(out).length} departamentos${sinLugar ? `, ${sinLugar} sin ubicación` : ''}`);
+
+// ---------- web/data/puntos.json: dónde va cada obra en el mapa de puntos de la portada ----------
+// La portada solo necesita el contorno de los departamentos y un punto por obra. Calcular esos puntos
+// en el navegador obligaba a bajar y recorrer los 1,874 distritos antes de mostrar nada (lo más lento
+// en un celular), así que se calculan aquí una vez. Mismo orden que obras.json; [lon, lat] o null.
+const enLonLat = {};
+for (const nivel of ['distritos', 'provincias', 'departamentos']) {
+  capa(nivel).features.forEach((f) => {
+    const z = f.geometry && puntoInterior(f.geometry);
+    if (z) enLonLat[f.properties.ubigeo] = z;
+  });
+}
+let semilla2 = 7;
+const azar2 = () => ((semilla2 = (semilla2 * 16807) % 2147483647) - 1) / 2147483646;
+const filas = leer('web/data/obras.json');
+const col = Object.fromEntries(filas.cols.map((c, i) => [c, i]));
+const pos = filas.rows.map((r) => {
+  const [ud, up, ue] = [r[col.u_dist], r[col.u_prov], r[col.u_dep]];
+  const z = enLonLat[ud] || enLonLat[up] || enLonLat[ue];
+  if (!z) return null;
+  const spread = Math.min(ud && enLonLat[ud] ? 0.06 : 0.22, Math.min(z.w, z.h) * 0.3);
+  const [lon, lat] = puntoCerca(z, spread, azar2, enLonLat[ue]?.anillo);
+  return [+lon.toFixed(4), +lat.toFixed(4)];
+});
+writeFileSync(join(ROOT, 'web/data/puntos.json'), JSON.stringify({ pos }));
+console.log(`puntos.json: ${pos.filter(Boolean).length} de ${pos.length} obras con punto`);

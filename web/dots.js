@@ -8,19 +8,15 @@
 //   causa   barras de puntos, una fila por causa declarada
 //
 // Además se puede "resaltar" un subconjunto (el resto se apaga).
-import { puntoInterior, puntoCerca } from "./interior.js";
 import { reduced } from "./motion.js";
 
 const DUR = 950;
 
-export function createDots({ canvas, obras, geo, colors, fmtSoles, onHover, onLeave, onPick }) {
+// pos: [lon, lat] de cada obra, en el mismo orden que `obras` (data/puntos.json, calculado por
+// scripts/build_puntos.mjs). Así la portada solo necesita el contorno de los departamentos.
+export function createDots({ canvas, obras, deps, pos, colors, fmtSoles, onHover, onLeave, onPick }) {
   const ctx = canvas.getContext("2d");
-  const feats = geo.departamento.features;
-
-  const centers = new Map();
-  for (const nivel of ["distrito", "provincia", "departamento"]) {
-    for (const f of geo[nivel].features) { const z = puntoInterior(f.geometry); if (z) centers.set(f.properties.ubigeo, z); }
-  }
+  const feats = deps.features;
 
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -28,11 +24,9 @@ export function createDots({ canvas, obras, geo, colors, fmtSoles, onHover, onLe
   const maxSaldo = Math.max(1, ...obras.map((o) => o.saldo || 0));
   const dots = [];
   for (const o of obras) {
-    const z = centers.get(o.u_dist) || centers.get(o.u_prov) || centers.get(o.u_dep);
-    if (!z) continue;
-    // Un poco separadas del centro para que no se encimen, pero siempre dentro de su zona.
-    const spread = Math.min(o.u_dist && centers.get(o.u_dist) ? 0.06 : 0.22, Math.min(z.w, z.h) * 0.3);
-    const [lon, lat] = puntoCerca(z, spread, rnd, centers.get(o.u_dep)?.anillo);
+    const p = pos[o._i];
+    if (!p) continue;
+    const [lon, lat] = p;
     dots.push({
       o,
       lon,
@@ -193,6 +187,9 @@ export function createDots({ canvas, obras, geo, colors, fmtSoles, onHover, onLe
 
     const dur = intro ? 700 : DUR;
     const hz = mode === "geo" ? hover?.zone : null;
+    // Los puntos se agrupan por color y opacidad y cada grupo se pinta de una sola vez: son 2,262
+    // círculos por cuadro, y pintarlos uno por uno era lo que trababa el scroll en un celular.
+    const grupos = new Map();
     for (const d of dots) {
       if (animating) {
         const p = Math.max(0, Math.min(1, (t - d.delay) / dur));
@@ -205,11 +202,18 @@ export function createDots({ canvas, obras, geo, colors, fmtSoles, onHover, onLe
       }
       if (d.r <= 0.1) continue;
       const off = (highlight && !highlight(d.o)) || (hz && d.zone !== hz);
-      ctx.globalAlpha = d.a * (off ? 0.16 : 0.85);
-      ctx.fillStyle = d.casi ? colors.casi : colors.dot;
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fill();
+      // opacidad en 10 escalones: durante la entrada cada punto aparece a su tiempo
+      const k = `${d.casi ? 1 : 0}${off ? 1 : 0}${Math.round(d.a * 10)}`;
+      let g = grupos.get(k);
+      if (!g) grupos.set(k, (g = { path: new Path2D(), color: d.casi ? colors.casi : colors.dot, alpha: (Math.round(d.a * 10) / 10) * (off ? 0.16 : 0.85) }));
+      g.path.moveTo(d.x + d.r, d.y);
+      g.path.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    }
+    for (const g of grupos.values()) {
+      if (g.alpha <= 0) continue;
+      ctx.globalAlpha = g.alpha;
+      ctx.fillStyle = g.color;
+      ctx.fill(g.path);
     }
     ctx.globalAlpha = 1;
     if (!moving && animating) { animating = false; intro = false; }
@@ -277,7 +281,8 @@ export function createDots({ canvas, obras, geo, colors, fmtSoles, onHover, onLe
 
   function resize() {
     const r = canvas.getBoundingClientRect();
-    dpr = Math.min(2, devicePixelRatio || 1);
+    // En pantallas táctiles 1.5 basta para que los puntos se vean nítidos y pinta casi la mitad de píxeles.
+    dpr = Math.min(matchMedia("(pointer: coarse)").matches ? 1.5 : 2, devicePixelRatio || 1);
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
